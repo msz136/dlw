@@ -358,82 +358,122 @@ Equations (41)–(42) describe the endpoint fields reconstructed from the biline
 
 \subsection{The centered semi-discretization (Centered-SD)}
 
-The centered construction uses the symmetric placement of \(f_k^{\mathrm C}\) between \(g_{k-1}^{\mathrm C}\) and \(g_k^{\mathrm C}\). Its bilinear pairings are
-
+We derive the centered physical-field equations from the two bilinear pairings
 \paperdisplay{\begin{aligned}
 \left(D_x^2+D_t+(2a+h)D_x\right)f_k^{\mathrm C}\cdot g_k^{\mathrm C}&=0,\\
 \left(D_x^2+D_t+(2a-h)D_x\right)f_k^{\mathrm C}\cdot g_{k-1}^{\mathrm C}&=0.
 \end{aligned}}{\tag{47}}
-
-With \(f_k^{\mathrm C}\) located at \(y_k=(k-1/2)h\), we reconstruct the physical fields by
-
+After division by the corresponding $\tau$ products, the sum combines the logarithmic ratios in the time derivative and the logarithmic products in the second $x$ derivative. These combinations lead to the physical fields
 \paperdisplay{u_k=\partial_x\log\frac{(f_k^{\mathrm C})^2}{g_{k-1}^{\mathrm C}g_k^{\mathrm C}},\qquad
 v_k=\partial_x\Delta_h\log\!\big[(f_k^{\mathrm C})^2g_{k-1}^{\mathrm C}g_k^{\mathrm C}\big].}{\tag{48}}
+where \(\Delta_hu_k=(u_k-u_{k-1})/h\), with the same convention for other lattice quantities. These definitions are the lattice counterparts of \(u=2\partial_x\log(f/g)\) and \(v=2\partial_{xy}\log(fg)\) in (2). To express the remaining nonlinear terms, we also use the difference of the normalized equations. It governs $\log(g_k^{\mathrm C}/g_{k-1}^{\mathrm C})$, with a source $hu_k$. As the proof below shows, applying $-h^{-1}\partial_x$ and adding a constant background of $1$ absorbs this source into a conservative flux. This identifies the auxiliary density
+\[
+\rho_k=1-\frac1h\partial_x\log\frac{g_k^{\mathrm C}}{g_{k-1}^{\mathrm C}}.
+\]
+Its evolution is the conservation law (53), derived below from the same bilinear equations and used in Section 4.3 for the moving mesh.
 
-Here \(\Delta_hw_k=(w_k-w_{k-1})/h\). The field \(u_k\) is nodal, and \(v_k\) lies at the edge midpoint \(y_k-h/2\). We retain \(u,v\) as the physical fields and introduce an auxiliary density \(\rho_k\). Like \(u_k\), the density is associated with the midpoint between \(g_{k-1}^{\mathrm C}\) and \(g_k^{\mathrm C}\). Its average over two neighbouring nodes is therefore located at the same edge midpoint as \(v_k\) and \(\Delta_hu_k\). This average is determined by the physical fields; a lower boundary value completes the reconstruction on a finite lattice.
+As in Section 2.3, \(g_k^{\mathrm C}\) lies at \(kh\), whereas \(f_k^{\mathrm C}\) lies at \((k-\tfrac12)h\). The average of the two neighbouring logarithms of \(g\) in (48) is centered at \(f_k^{\mathrm C}\). Thus \(u_k\) and \(\rho_k\) lie at \((k-\tfrac12)h\), and \(v_k\) lies at \((k-1)h\), midway between \(u_{k-1}\) and \(u_k\).
 
 \begin{prop}
-
-Let \(f_k^{\mathrm C},g_k^{\mathrm C}\) be positive, sufficiently smooth solutions of (47). The physical fields (48) satisfy the Centered-SD system
-
+Let \(h>0\), and let \(f_k^{\mathrm C},g_k^{\mathrm C}\) be positive, sufficiently smooth solutions of (47). Then the physical fields (48) satisfy
 \paperdisplay{\begin{aligned}
-\Delta_hu_{k,t}
-&=-v_{k,xx}-\frac12\partial_x\Delta_h\left[(u_k+2a)^2+h^2\rho_k^2\right],\\[2mm]
-v_{k,t}
-&=-\partial_x^2\Delta_hu_k
--\frac12\partial_x\Delta_h\left[(u_k+2a)^2+h^2\rho_k^2\right]\\
-&\quad+2\partial_x\left[(u_k+2a)\rho_k+(u_{k-1}+2a)\rho_{k-1}\right],
+\Delta_hu_{k,t}&=-v_{k,xx}-\partial_x\Bigg[\left(\frac{u_k+u_{k-1}}2+2a\right)\Delta_hu_k
+ +\frac{h^2}{4}(4-v_k+\Delta_hu_k)\Delta_h\rho_k\Bigg],\\[2mm]
+v_{k,t}&=-\partial_x^2\Delta_hu_k-\partial_x\Bigg[\left(\frac{u_k+u_{k-1}}2+2a\right)(v_k-4)
+ +\frac{h^2}{4}(4-v_k-3\Delta_hu_k)\Delta_h\rho_k\Bigg].
 \end{aligned}}{\tag{49}}
-
-where the auxiliary density satisfies the local reconstruction relation
-
-\paperdisplay{\frac{\rho_k+\rho_{k-1}}2
-=1+\frac14\bigl(\Delta_hu_k-v_k\bigr).}{\tag{50}}
-
-For \(k=1,\ldots,N\), the lower trace is \(\rho_0(x,t)=1-h^{-1}\partial_x\log(g_0^{\mathrm C}/g_{-1}^{\mathrm C})\).
-
+The density and the physical fields obey the relation
+\paperdisplay{\frac{\rho_k+\rho_{k-1}}2=1-\frac14\big(v_k-\Delta_hu_k\big).}{\tag{50}}
 \end{prop}
 
+On a finite lattice, (50) reconstructs the density successively from the physical fields and a prescribed lower value:
+\[
+\rho_k=2-\frac12\big(v_k-\Delta_hu_k\big)-\rho_{k-1},\qquad k=1,\ldots,N.
+\]
+For the \(\tau\)-function solutions, the compatible value is
+\(\rho_0=1-h^{-1}\partial_x\log(g_0^{\mathrm C}/g_{-1}^{\mathrm C})\).
+This lower value is part of the reconstruction data; \(u,v\) alone fix only the adjacent averages of \(\rho\).
+
 \begin{proof}
-
-We write \((f_k,g_k)=(f_k^{\mathrm C},g_k^{\mathrm C})\). The density associated with these \(\tau\) functions is
-
-\[\rho_k=1-\frac1h\partial_x\log\frac{g_k}{g_{k-1}}.\]
-
-For the logarithmic ratios \(r_k,q_k\) in (43), the field and density definitions give
-
-\paperdisplay{r_{k,x}=\frac{u_k-h(1-\rho_k)}2,\qquad
-q_{k,x}=\frac{u_k+h(1-\rho_k)}2.}{\tag{51}}
-
-Taking a lattice difference in (48) also gives
-
-\paperdisplay{v_k-\Delta_hu_k
-=\frac2h\partial_x\log\frac{g_k}{g_{k-2}}
-=4-2(\rho_k+\rho_{k-1}).}{\tag{52}}
-
-This verifies (50), and the value at \(k=0\) agrees with the prescribed lower trace. Division of the two equations in (47) by their respective \(\tau\) products gives equations for \(r_k,q_k\). Differentiating their difference in \(x\) and using (51) yields
-
-\paperdisplay{\rho_{k,t}=\rho_{k,xx}-\partial_x\big[(u_k+2a)\rho_k\big].}{\tag{53}}
-
-The sum, differentiated in \(x\), gives\nopagebreak[4]
-
-\[u_{k,t}=u_{k,xx}
--\frac12\partial_x\left[(u_k+2a)^2+h^2\rho_k^2\right]
--4\partial_x^3\log f_k.\]
-
-Applying \(\Delta_h\) and using \(4\Delta_h\partial_x\log f_k=v_k+\Delta_hu_k\), which follows from (48), gives the first equation in (49).
-
-Differentiating (52) in \(t\) and twice in \(x\) gives
-
+We omit the superscript \(\mathrm C\). The normalized form of (47) is
 \paperdisplay{\begin{aligned}
-v_{k,t}&=\Delta_hu_{k,t}-2(\rho_{k,t}+\rho_{k-1,t}),\\
-v_{k,xx}&=\partial_x^2\Delta_hu_k-2(\rho_{k,xx}+\rho_{k-1,xx}).
+\partial_t\log\frac{f_k}{g_k}
+ +\partial_x^2\log(f_kg_k)+\left(\partial_x\log\frac{f_k}{g_k}\right)^2
+ +(2a+h)\partial_x\log\frac{f_k}{g_k}&=0,\\
+\partial_t\log\frac{f_k}{g_{k-1}}
+ +\partial_x^2\log(f_kg_{k-1})+\left(\partial_x\log\frac{f_k}{g_{k-1}}\right)^2
+ +(2a-h)\partial_x\log\frac{f_k}{g_{k-1}}&=0.
+\end{aligned}}{\tag{51}}
+The definitions of \(u_k\) and \(\rho_k\) determine the two logarithmic ratio derivatives:
+\[
+\partial_x\log\frac{f_k}{g_k}=\frac{u_k-h(1-\rho_k)}2,
+\qquad
+\partial_x\log\frac{f_k}{g_{k-1}}=\frac{u_k+h(1-\rho_k)}2.
+\]
+In the sum of (51), these expressions reduce the squared and linear terms to
+\(u_k^2/2+2au_k+h^2(\rho_k^2-1)/2\).
+Moreover, (48) implies
+\(\partial_x\log(f_k^2g_{k-1}g_k)=4\partial_x\log f_k-u_k\).
+The \(x\) derivative of the sum therefore gives
+\paperdisplay{u_{k,t}=u_{k,xx}-4\partial_x^3\log f_k
+ -\partial_x\left[\frac12u_k^2+2au_k+\frac{h^2}{2}\rho_k^2\right],}{\tag{52}}
+where the constant \(-h^2/2\) has disappeared under differentiation.
+
+Subtracting the first equation of (51) from the second gives a difference of squared terms equal to
+$u_k\partial_x\log(g_k/g_{k-1})$, and that of the linear terms is
+$2a\partial_x\log(g_k/g_{k-1})-hu_k$. Hence
+\[
+\partial_t\log\frac{g_k}{g_{k-1}}
+=\partial_x^2\log\frac{g_k}{g_{k-1}}
+ -(u_k+2a)\partial_x\log\frac{g_k}{g_{k-1}}+hu_k.
+\]
+Applying $-h^{-1}\partial_x$ and using
+$\rho_k=1-h^{-1}\partial_x\log(g_k/g_{k-1})$ gives
+\[
+\rho_{k,t}=\rho_{k,xx}
+ +\partial_x\big[(u_k+2a)(1-\rho_k)\big]-u_{k,x}.
+\]
+The constant background $1$ cancels the source $u_{k,x}$, leaving the conservation law
+\paperdisplay{\rho_{k,t}=\rho_{k,xx}-\partial_x\big[(u_k+2a)\rho_k\big].}{\tag{53}}
+With the sum and difference of the bilinear equations now expressed through $u_k$ and $\rho_k$, we eliminate the remaining $\tau$ derivatives by the two identities
+\[
+\begin{aligned}
+v_k+\Delta_hu_k&=4\Delta_h\partial_x\log f_k,\\
+v_k-\Delta_hu_k&=\frac2h\partial_x\log\frac{g_k}{g_{k-2}}
+ =4-2(\rho_k+\rho_{k-1}).
+\end{aligned}
+\]
+The first eliminates the remaining \(\tau\) function from the lattice difference of (52), since
+\(\Delta_hu_{k,xx}-4\Delta_h\partial_x^3\log f_k=-v_{k,xx}\).
+The second proves (50) and expresses the adjacent density sum in physical fields. The flux difference is
+\[
+\begin{aligned}
+\Delta_h\left[\frac12u_k^2+2au_k+\frac{h^2}{2}\rho_k^2\right]
+&=\left(\frac{u_k+u_{k-1}}2+2a\right)\Delta_hu_k
+ +\frac{h^2}{2}(\rho_k+\rho_{k-1})\Delta_h\rho_k\\
+&=\left(\frac{u_k+u_{k-1}}2+2a\right)\Delta_hu_k
+ +\frac{h^2}{4}(4-v_k+\Delta_hu_k)\Delta_h\rho_k,
+\end{aligned}
+\]
+which establishes the first equation of (49).
+
+The evolution of \(v\) follows from \(v_k=\Delta_hu_k+4-2(\rho_k+\rho_{k-1})\) and (52)--(53). Since the second derivatives satisfy
+\(-v_{k,xx}-2(\rho_{k,xx}+\rho_{k-1,xx})=-\partial_x^2\Delta_hu_k\), we obtain
+\paperdisplay{\begin{aligned}
+v_{k,t}={}&-\partial_x^2\Delta_hu_k-\partial_x\Bigg\{
+\Delta_h\left[\frac12u_k^2+2au_k+\frac{h^2}{2}\rho_k^2\right]\\
+&\hspace{30mm}-2\big[(u_k+2a)\rho_k+(u_{k-1}+2a)\rho_{k-1}\big]\Bigg\}.
 \end{aligned}}{\tag{54}}
-
-Substitution of (53) into the first relation in (54) gives the two neighbouring products \((u_k+2a)\rho_k\) and \((u_{k-1}+2a)\rho_{k-1}\). The first equation in (49) and the second relation in (54) cancel the density second derivatives, leaving the second equation in (49).
+The adjacent products satisfy
+\[
+\begin{aligned}
+2\big[(u_k+2a)\rho_k+(u_{k-1}+2a)\rho_{k-1}\big]
+&=\left(\frac{u_k+u_{k-1}}2+2a\right)(4-v_k+\Delta_hu_k)\\
+&\quad+h^2\Delta_hu_k\,\Delta_h\rho_k,
+\end{aligned}
+\]
+Substituting this identity and the preceding flux difference into (54) gives the second equation of (49).
 \end{proof}
-
-On the finite lattice \(k=0,\ldots,N\), relation (50) determines \(\rho_1,\ldots,\rho_N\) successively from \(u,v\) and \(\rho_0\). The lower value is essential: two densities with the same neighbouring averages can differ by an alternating component. Thus the physical initial data are supplemented by the lower density value, and the boundary trace during evolution is taken consistently with (53). For the \(\tau\)-function solutions, both are inherited from the same construction.
 
 Equivalently, iteration of (50) gives the explicit reconstruction
 
@@ -441,7 +481,7 @@ Equivalently, iteration of (50) gives the explicit reconstruction
 +\frac12\sum_{j=1}^{k}(-1)^{k-j}\bigl(\Delta_hu_j-v_j\bigr),
 \qquad k=1,\ldots,N.\]
 
-Equation (53) describes the evolution of the reconstructed density and supplies the conservation law used in the moving-mesh construction. The physical-field formulation consists of the two equations (49), with \(\rho\) specified by (50) and the lower trace. Appendix B describes the equivalent reconstruction used in the computations.
+The alternating term records the dependence on the lower trace. During evolution, this trace is taken consistently with (53); for the \(\tau\)-function solutions it is inherited from the same construction. Appendix B gives the reconstruction used in the computations.
 
 \subsection{Darboux–Lax representations}
 
@@ -463,8 +503,8 @@ Thus \(L\) relates neighbouring lattice sites, while \(M\) governs the time evol
 
 \paperpoint Centered-SD. The centered field definitions give
 \paperdisplay{\begin{aligned}
-(L^{\mathrm C}\psi)_k&=\left(\partial_x+\frac{u_{k-1}-h+h\rho_{k-1}}2\right)\psi_{k-1}
- -\left(\partial_x+\frac{u_k-h-h\rho_k}2\right)\psi_k,\\
+(L^{\mathrm C}\psi)_k&=\left(\partial_x+\frac{u_{k-1}-h(1-\rho_{k-1})}2\right)\psi_{k-1}
+ -\left(\partial_x+\frac{u_k-h(1+\rho_k)}2\right)\psi_k,\\
 (M^{\mathrm C}\psi)_k&=\left(\partial_x^2-(2a+h)\partial_x+2\partial_x^2\log f_k\right)\psi_k.
 \end{aligned}}{\tag{57}}
 \end{paperpoints}
@@ -512,7 +552,7 @@ u_{k,t}=u_{k,xx}-(u_k+2a)u_{k,x}-4\partial_x^3\log f_k,\\
 \Delta_h(2\partial_x^2\log f_k)=\frac12\partial_x(v_k+\Delta_hu_k).
 \end{aligned}}{\tag{64}}
 For Centered-SD the corresponding evolution is
-\paperdisplay{u_{k,t}=u_{k,xx}-\frac12\partial_x\left[(u_k+2a)^2+h^2\rho_k^2\right]-4\partial_x^3\log f_k.}{\tag{65}}
+\paperdisplay{u_{k,t}=u_{k,xx}-\partial_x\left[\frac12u_k^2+2au_k+\frac{h^2}{2}\rho_k^2\right]-4\partial_x^3\log f_k.}{\tag{65}}
 Taking lattice differences and using the field reconstructions yields (41)–(42) and (49). The substitutions for the second fields are recorded in Appendix C.
 \end{proof}
 
@@ -521,7 +561,7 @@ Taking lattice differences and using the field reconstructions yields (41)–(42
 We compare the equations at the edge midpoint of each formulation. The physical fields \(u_k,v_k\) occupy their respective node and edge locations, with the centered staggering specified in Section 3.2. For Centered-SD, the reconstruction is
 
 \[v_k=\Delta_hu_k+4-2(\rho_k+\rho_{k-1}).\]
-Here \(\rho(x,y,t;h)\) denotes the smooth reconstruction of the density \(\rho_k\). Its derivatives enter the assumptions below.
+Here \(\rho(x,y,t;h)\) denotes the smooth reconstruction of the conserved density \(\rho_k\). Its derivatives enter the assumptions below.
 
 \Needspace{7\baselineskip}
 \begin{prop}
@@ -535,7 +575,7 @@ u_{yt}&=-v_{xx}-\partial_x[(u+2a)u_y]+O(h^2),\\[1mm]
 v_t&=-u_{xxy}-\partial_x[(u+2a)v-4u]-\frac h4\partial_x(v^2-u_y^2-8v)+O(h^2).
 \end{aligned}}{\tag{66}}
 \Needspace{8\baselineskip}
-\paperpoint Centered-SD. For solutions of (49), assume the reconstruction (50) defines a smooth field satisfying \(4(1-\rho)=v-u_y+O(h^2)\), with the required derivatives of \(\rho\) uniformly bounded as \(h\to0\). The remainder has the same order after the differentiations used below. Then
+\paperpoint Centered-SD. For solutions of (49), assume the reconstruction (50), with its prescribed lower trace, defines a smooth field satisfying \(4(1-\rho)=v-u_y+O(h^2)\), with the required derivatives of \(\rho\) uniformly bounded as \(h\to0\). The remainder has the same order after the differentiations used below. Then
 
 \paperdisplay{\begin{aligned}
 u_{yt}&=-v_{xx}-\partial_x[(u+2a)u_y]+O(h^2),\\[2mm]
@@ -553,7 +593,7 @@ which gives the second relation in (66) after differentiation in \(x\).
 
 For Centered-SD, the reconstruction has the expansion 
 \paperdisplay{v=u_y+4(1-\rho)+\frac{h^2}{24}u_{yyy}-\frac{h^2}{2}\rho_{yy}+O(h^4).}{\tag{69}}
-The reconstruction gives \(\rho=1-(v-u_y)/4+O(h^2)\), so the additional flux is \(h^2\rho^2/2=h^2[1/2-(v-u_y)/4+(v-u_y)^2/32]+O(h^4)\). On the stated smooth family, its lattice difference and subsequent \(x\) derivative are \(O(h^2)\), which gives the first relation in (67).
+The reconstruction gives \(\rho=1-(v-u_y)/4+O(h^2)\), so, up to a constant removed by differentiation, the additional flux is \(h^2(\rho^2-1)/2=h^2[(v-u_y)^2/32-(v-u_y)/4]+O(h^4)\). On the stated smooth family, its lattice difference and subsequent \(x\) derivative are \(O(h^2)\), which gives the first relation in (67).
 
 Multiplying (53) by \(-4\) gives \(-4\rho_t=-4\rho_{xx}+4\partial_x[(u+2a)\rho]\). We differentiate (69) in time and substitute this relation. Using \(4(1-\rho)=v-u_y+O(h^2)\) then gives the right-hand side for \(v_t\) as
 \paperdisplay{\begin{aligned}
@@ -572,7 +612,7 @@ At their respective staggered positions, the \(g\) amplitude agrees with the con
 
 \begin{rmk}
 The extra flux also distinguishes the initial derivative errors of the two semi-discrete formulations. With common continuous physical samples and the same lower value of \(u_t\), subtracting their first equations and summing along the lattice gives 
-\paperdisplay{(u_{k,t})_{\mathrm C}-(u_{k,t})_{\mathrm E}=-\frac{h^2}{2}\partial_x(\rho_k^2-\rho_0^2).}{\tag{72}}
+\paperdisplay{(u_{k,t})_{\mathrm C}-(u_{k,t})_{\mathrm E} =-\frac{h^2}{2}\partial_x\left(\rho_k^2-\rho_0^2\right).}{\tag{72}}
 On the smooth reconstructed family, this difference is \(O(h^2)\). The two formulations therefore share the second-order approximation of the first equation while retaining different leading derivative errors. This identity connects the nonlinear flux to the initial spatial comparisons in Section 5.2. The midpoint expansions behind (66) and (67) are given in Appendix C.
 \end{rmk}
 
@@ -593,10 +633,10 @@ Both semi-discrete formulations place \(u\) at nodes and \(v\) at edge midpoints
 
 \paperdisplay{\begin{aligned}\Delta_h\dot u_k&=-\widetilde{\partial}_x\Delta_h\left(\frac12u_k^2+2au_k\right)-\widetilde{\partial}_{xx}v_k,\\\dot v_k&=-\widetilde{\partial}_x\Bigg[\left(\frac{u_k+u_{k-1}}2+2a-2h\right)v_k+\frac h4v_k^2-2(u_k+u_{k-1})-\frac h4(\Delta_hu_k)^2\Bigg]-\widetilde{\partial}_{xx}\Delta_hu_k.\end{aligned}}{\tag{73}}
 
-\paperpoint Centered-SD. We implement the density formulation using the affine variable \(\omega_k=h(1-\rho_k)\). It equals \(\partial_x\log(g_k^{\mathrm C}/g_{k-1}^{\mathrm C})\) for the exact waves. Relation (50) becomes \(v_k=\Delta_hu_k+2(\omega_k+\omega_{k-1})/h\). In these variables, (49) and (53) give the time derivatives
+\paperpoint Centered-SD. The field definition in Section 3.2 gives \(v_k=\Delta_hu_k+4-2(\rho_k+\rho_{k-1})\). We retain this relation in the numerical formulation. The equations for the time derivatives are
 
-\paperdisplay{\begin{aligned}\Delta_h\dot u_k&=-\widetilde{\partial}_x\Delta_h[\frac12u_k^2+2au_k+\omega_k^2/2-h\omega_k]-\widetilde{\partial}_{xx}v_k,\\\dot\omega_k&=\widetilde{\partial}_{xx}\omega_k-\widetilde{\partial}_x[(u_k+2a)\omega_k-hu_k],\\\dot v_k&=\Delta_h\dot u_k+\frac2h(\dot\omega_k+\dot\omega_{k-1}).\end{aligned}}{\tag{74}}
-The first equation is summed from the prescribed lower value of \(\dot u\). Advancing \((u,\omega)\) and recovering \(v\) through the field relation implements the physical-field equations of Proposition 3.2. The same differentiated relation supplies \(\dot v\) when measuring the initial spatial error.
+\paperdisplay{\begin{aligned}\Delta_h\dot u_k&=-\widetilde{\partial}_x\Delta_h[\frac12u_k^2+2au_k+\frac{h^2}{2}\rho_k^2]-\widetilde{\partial}_{xx}v_k,\\\dot\rho_k&=\widetilde{\partial}_{xx}\rho_k-\widetilde{\partial}_x[(u_k+2a)\rho_k],\\\dot v_k&=\Delta_h\dot u_k-2(\dot\rho_k+\dot\rho_{k-1}).\end{aligned}}{\tag{74}}
+The first equation is summed from the prescribed lower value of \(\dot u\). Advancing \((u,\rho)\) and recovering \(v\) through the field relation implements the physical-field equations of Proposition 3.2. The same differentiated relation supplies \(\dot v\) when measuring the initial spatial error. In the computations, the auxiliary variable is stored as \(\omega_k=h(1-\rho_k)\), with \(4\omega_k/h=4(1-\rho_k)\) used in the implicit iteration. The density equations above are the same semi-discrete system under this affine change of variables.
 
 \paperpoint FD. For comparison, direct discretization of the continuous DLW system gives the FD baseline,
 
@@ -609,19 +649,19 @@ The three spatial formulations use the same Fourier differentiation in \(x\) and
 
 \subsection{Initial and boundary data and time integration}
 
-In this subsection, we specify the initial and boundary data and describe how the resulting spatial systems are advanced in time. The initial states are obtained by sampling the same continuous reference fields at the native locations of each formulation. Endpoint-SD and FD advance \(u_k,v_k\), while Centered-SD advances \(u_k,\omega_k\).
+In this subsection, we specify the initial and boundary data and describe how the resulting spatial systems are advanced in time. The initial states are obtained by sampling the same continuous reference fields at the native locations of each formulation. Endpoint-SD and FD advance \(u_k,v_k\), while Centered-SD advances \(u_k,\rho_k\).
 
 
 Each component includes its values at all longitudinal nodes. Centered-SD reconstructs \(v\) through the relation in Section 4.1. At each stage, the current state and the prescribed boundary data supply the time derivatives required by the integrator. We use forward Euler, classical RK4, and Crank–Nicolson to examine how different temporal approximations affect the computed physical fields.
 
-For Centered-SD, the initial lower auxiliary value is \(\omega_0=h(v^*-u_y^*)/4\), evaluated at the lower node. In the implementation variable, the reconstruction (50) can be evaluated recursively as
+For Centered-SD, the initial lower density is \(\rho_0=1-(v^*-u_y^*)/4\), evaluated at the lower node. The reconstruction (50) can be evaluated recursively as
 
-\paperdisplay{\omega_k=\frac h2(v_k-\Delta_hu_k)-\omega_{k-1}.}{\tag{76}}
-This recurrence reproduces the prescribed physical field \(v\) on every internal edge. During evolution, the lower auxiliary value follows the same \(\omega\) equation as the interior values. The lower value of \(u_t\) is supplied by the continuous reference solution at every stage.
+\paperdisplay{\rho_k=2-\frac12(v_k-\Delta_hu_k)-\rho_{k-1}.}{\tag{76}}
+This recurrence reproduces the prescribed physical field \(v\) on every internal edge. During evolution, the lower density follows the same \(\rho\) equation as the interior values. The lower value of \(u_t\) is supplied by the continuous reference solution at every stage.
 
 Endpoint-SD uses the prescribed lower derivative and the continuous lower ghost value of \(u\) in its backward lattice relations. For FD, the lower data are supplied in the same way, while the upper ghost value extrapolates the departure from the continuous reference. Writing \(e_k=u_k-u_k^*\), this closure is \(u_{N+1}=u_{N+1}^*+3e_N-3e_{N-1}+e_{N-2}\). The reference values are evaluated at the current stage time. Fourier differentiation acts on a periodic \(x\) interval extending beyond the principal wave profiles; the products are evaluated at the nodes without filtering, dealiasing or artificial viscosity.
 
-At time \(t_n=n\Delta t\), the arrays \(u^n,v^n\) contain the field values at all grid points. For Endpoint-SD and FD, \(F_u(t,u,v)\) and \(F_v(t,u,v)\) are the respective time derivatives obtained from (73) or (75), including the boundary reconstruction of \(u_t\). We write the updates separately for the two fields below. For Centered-SD, \(v\) and \(F_v\) are replaced throughout by \(\omega\) and \(F_\omega\), with the derivatives taken from (74).
+At time \(t_n=n\Delta t\), the arrays \(u^n,v^n\) contain the field values at all grid points. For Endpoint-SD and FD, \(F_u(t,u,v)\) and \(F_v(t,u,v)\) are the respective time derivatives obtained from (73) or (75), including the boundary reconstruction of \(u_t\). We write the updates separately for the two fields below. For Centered-SD, \(v\) and \(F_v\) are replaced throughout by \(\rho\) and \(F_\rho\), with the derivatives taken from (74).
 
 \begin{paperpoints}
 \paperpoint Forward Euler. The field values at the next time level are
@@ -646,7 +686,7 @@ u^{n+1}&=u^n+\frac{\Delta t}{6}(K_1^u+2K_2^u+2K_3^u+K_4^u),& v^{n+1}&=v^n+\frac{
 u^{n+1}&=u^n+\frac{\Delta t}{2}\bigl[F_u(t_n,u^n,v^n)+F_u(t_{n+1},u^{n+1},v^{n+1})\bigr],\\
 v^{n+1}&=v^n+\frac{\Delta t}{2}\bigl[F_v(t_n,u^n,v^n)+F_v(t_{n+1},u^{n+1},v^{n+1})\bigr].
 \end{aligned}}{\tag{78}}
-We solve these equations by fixed-point iteration from an Euler prediction. For Centered-SD, the iteration uses \(u\) and the scaled field \(4\omega/h\). Appendix D gives the residual tolerance and the tighter-tolerance control calculation.
+We solve these equations by fixed-point iteration from an Euler prediction. For Centered-SD, the iteration uses \(u\) and the scaled density deviation \(4(1-\rho)\). Appendix D gives the residual tolerance and the tighter-tolerance control calculation.
 \end{paperpoints}
 
 The spatial and temporal comparisons in Sections 5.2 and 5.3 use \(\Delta t=10^{-4}\) and \(T=0.01\); the mesh experiments in Section 5.4 use RK4 with the same step size and final time. In each comparison, the advanced state is expressed in terms of the physical fields \(u\) and \(v\) for error evaluation. This provides a common basis for assessing the numerical evolution across formulations with different state variables. With the spatial operators and boundary treatment fixed, the time-integrator comparisons then allow us to follow how the temporal approximation influences the accumulation of errors in the two coupled fields.
@@ -654,12 +694,12 @@ The spatial and temporal comparisons in Sections 5.2 and 5.3 use \(\Delta t=10^{
 
 \subsection{A conservation-based moving mesh}
 
-The spatial variation of a wave is often concentrated in a small part of the computational domain. A uniform grid distributes nodes equally across these regions and the more slowly varying background, while an adaptive mesh can allocate additional resolution where the fields vary more strongly. In this subsection, we first establish a semi-discrete conservation law for Centered-SD and then use its density and flux to construct a self-adaptive moving mesh. The nodes move in \(x\), while the \(y\) lattice remains uniform and all transverse layers share the same longitudinal mesh. This arrangement retains the transverse lattice pairings and allows the distribution of resolution in \(x\) to evolve with the physical fields.
+The spatial variation of a wave is often concentrated in a small part of the computational domain. A uniform grid distributes nodes equally across these regions and the more slowly varying background, while an adaptive mesh can allocate additional resolution where the fields vary more strongly. In this subsection, we use the semi-discrete conservation law established in Section 3.2 to construct a self-adaptive moving mesh. The nodes move in \(x\), while the \(y\) lattice remains uniform and all transverse layers share the same longitudinal mesh. This arrangement retains the transverse lattice pairings and allows the distribution of resolution in \(x\) to evolve with the physical fields.
 
-The auxiliary density introduced in Section 3.2 already satisfies the conservation law (53). We write its flux as
+The density \(\rho_k\) introduced in Section 3.2 already satisfies the conservation law (53). Its associated flux \(q_k\) is
 
-\paperdisplay{\partial_t\rho_k+\partial_xq_k=0,\qquad q_k=(u_k+2a)\rho_k-\partial_x\rho_k-2a.}{\tag{79}}
-We choose the additive constant in \(q_k\) so that the flux vanishes on the zero-field background. This conservation relation connects the evolution of the density to its spatial transport and forms the basis of the mesh construction below.
+\paperdisplay{q_k=(u_k+2a)\rho_k-\partial_x\rho_k-2a,\qquad \partial_t\rho_k+\partial_xq_k=0.}{\tag{79}}
+We choose the additive constant in \(q_k\) so that the flux vanishes on the zero-field background \(u_k=0\), \(\rho_k=1\). This conservation relation connects the evolution of the density to its spatial transport and forms the basis of the mesh construction below.
 
 Since all layers share the same \(x\) nodes, we average the density and the flux over the stored layers,
 
@@ -687,8 +727,8 @@ Here \(J_i\) is the discrete Jacobian, and \(f_i\) denotes a sampled field. The 
 
 Here \(i\) labels the moving longitudinal nodes and \(k\) labels the transverse layers. All layers share \(x_i(t)\) and its velocity \(\mathcal V_i\). A dot denotes the total time derivative along a moving node, so we advance
 
-\paperdisplay{\begin{aligned}\dot u_{i,k}&=F_{u,i,k}+\mathcal V_i(\widetilde{\partial}_xu)_{i,k},\\\dot\omega_{i,k}&=F_{\omega,i,k}+\mathcal V_i(\widetilde{\partial}_x\omega)_{i,k},\qquad\dot x_i=\mathcal V_i.\end{aligned}}{\tag{84}}
-Here \(F_{u,i,k}\) and \(F_{\omega,i,k}\) are the Centered-SD rates at fixed physical position, evaluated with the current mapped operators. The common node velocity retains the reconstruction of \(v\) across layers. At the lower transverse boundary \(k=0\), each longitudinal node uses
+\paperdisplay{\begin{aligned}\dot u_{i,k}&=F_{u,i,k}+\mathcal V_i(\widetilde{\partial}_xu)_{i,k},\\\dot\rho_{i,k}&=F_{\rho,i,k}+\mathcal V_i(\widetilde{\partial}_x\rho)_{i,k},\qquad\dot x_i=\mathcal V_i.\end{aligned}}{\tag{84}}
+Here \(F_{u,i,k}\) and \(F_{\rho,i,k}\) are the Centered-SD rates at fixed physical position, evaluated with the current mapped operators. The common node velocity retains the reconstruction of \(v\) across layers. At the lower transverse boundary \(k=0\), each longitudinal node uses
 
 \[\dot u_{i,0}=u_t^*(x_i(t),y_0,t)+\mathcal V_i u_x^*(x_i(t),y_0,t).\]
 Setting \(\mathcal V_i=0\) gives the fixed-grid equations.
@@ -1119,7 +1159,7 @@ The numerical experiments examine how these analytical properties are reflected 
 
 \[\begin{aligned}u^{n+1}&=u^n+\frac{\Delta t}{6}(K_1^u+2K_2^u+2K_3^u+K_4^u),\\v^{n+1}&=v^n+\frac{\Delta t}{6}(K_1^v+2K_2^v+2K_3^v+K_4^v).\end{aligned}\]
 
-For Centered-SD, the second update advances \(\omega=h(1-\rho)\), and the physical field is recovered as \(v_k=\Delta_hu_k+4-2(\rho_k+\rho_{k-1})\), so that every comparison is made in the physical fields \(u,v\). Endpoint-SD gives the smallest initial \(u_t\) error in all four tests and retains its advantage in the terminal \(u\) error on the Gaussian and sinusoidal backgrounds, while Centered-SD gives smaller terminal errors than Endpoint-SD in both fields in the soliton tests. Time-step controls support component-dependent cancellation and reinforcement of spatial and temporal errors.
+For Centered-SD, the second update advances \(\rho\), and the physical field is recovered as \(v_k=\Delta_hu_k+4-2(\rho_k+\rho_{k-1})\), so that every comparison is made in the physical fields \(u,v\). Endpoint-SD gives the smallest initial \(u_t\) error in all four tests and retains its advantage in the terminal \(u\) error on the Gaussian and sinusoidal backgrounds, while Centered-SD gives smaller terminal errors than Endpoint-SD in both fields in the soliton tests. Time-step controls support component-dependent cancellation and reinforcement of spatial and temporal errors.
 
 For the mesh construction, we use the same centered density \(\rho_k\), whose evolution satisfies
 
@@ -1193,22 +1233,22 @@ Differentiating in \(x\) and using \(v_k=2\partial_x\Delta_h\log(f_kg_k)\) prove
 
 \paperpoint Centered field reconstruction.
 
-The numerical state of Centered-SD is the pair \((u_k,\omega_k)\), with \(\omega_k=h(1-\rho_k)\), whereas the physical comparison is made in the fields \((u,v)\). This appendix records the two transformations between them, the conditions under which they are equivalent, and the lower trace required by the computation.
+The numerical state of Centered-SD is the pair \((u_k,\rho_k)\), whereas the physical comparison is made in the fields \((u,v)\). This appendix records the two transformations between them, the conditions under which they are equivalent, and the lower trace required by the computation.
 
-The definitions (48) imply, for every edge,
+The centered field definitions give
 
-\paperdisplay{v_k-\Delta_hu_k=\frac2h\left(\omega_k+\omega_{k-1}\right),\qquad \omega_k=\partial_x\log\frac{g_k}{g_{k-1}},}{\tag{B3}}
-where the second expression shows that \(\omega_k\) is the lattice difference of the logarithmic potential and therefore carries a factor \(h\) relative to \(v-u_y\). Rearranging (B3) gives the implementation form of the local density relation (50),
+\paperdisplay{\frac{\rho_k+\rho_{k-1}}2=1-\frac14(v_k-\Delta_hu_k),\qquad \rho_k=1-\frac1h\partial_x\log\frac{g_k}{g_{k-1}}.}{\tag{B3}}
+The second expression places \(\rho_k\) at the midpoint between \(g_{k-1}\) and \(g_k\), as for \(f_k\) and \(u_k\). Rearranging the adjacent average gives
 
-\paperdisplay{\omega_k=\frac h2\left(v_k-\Delta_hu_k\right)-\omega_{k-1},\qquad k=1,\dots,N .}{\tag{B4}}
-The recurrence is linear and lower triangular, so it determines \((\omega_1,\dots,\omega_N)\) uniquely from the physical fields and the single lower value \(\omega_0\). Its solution is
+\paperdisplay{\rho_k=2-\frac12\left(v_k-\Delta_hu_k\right)-\rho_{k-1},\qquad k=1,\dots,N.}{\tag{B4}}
+The recurrence is linear and lower triangular, so it determines \((\rho_1,\dots,\rho_N)\) uniquely from the physical fields and the single lower value \(\rho_0\). Its solution is
 
-\paperdisplay{\omega_k=(-1)^k \omega_0+\frac h2\sum_{j=1}^{k}(-1)^{k-j}\left(v_j-\Delta_hu_j\right),}{\tag{B5}}
-in which the coefficients have modulus one. An error in the lower trace alone propagates with alternating sign and unchanged magnitude, while errors in the edge differences can accumulate through the sum. The reconstruction is an exact affine relation and requires no branch selection.
+\paperdisplay{\rho_k=1+(-1)^k(\rho_0-1)-\frac12\sum_{j=1}^{k}(-1)^{k-j}\left(v_j-\Delta_hu_j\right).}{\tag{B5}}
+Thus the adjacent average is local in the physical fields, while the individual density requires the lower trace. An error in the lower trace alone propagates with alternating sign and unchanged magnitude, while errors in the edge data can accumulate through the sum. The reconstruction is an exact affine relation and requires no branch selection.
 
-\paperpoint Conditions on the lower trace. For the \(\tau\) functions of Theorem 2.1 the compatible trace is fixed by the lattice, namely \(\omega_0=\partial_x\log(g_0^{\mathrm C}/g_{-1}^{\mathrm C})\). In a computation the data are prescribed in the physical fields, so the trace is taken instead from the continuous reference, \(\omega_0=h(v^*-u_y^*)/4\) evaluated at the lower node. The two agree to \(O(h^2)\) on the smooth class of Section 3.4, and the resulting discrepancy enters (B5) with alternating sign only, that is without growth along the layer index. During the evolution the lower value is advanced by the same equation as the interior, so the trace is not frozen.
+\paperpoint Conditions on the lower trace. For the tau functions of Theorem 2.1 the compatible trace is fixed by the lattice, namely \(\rho_0=1-h^{-1}\partial_x\log(g_0^{\mathrm C}/g_{-1}^{\mathrm C})\). In a computation the data are prescribed in the physical fields, so the trace is taken instead from the continuous reference, \(\rho_0=1-(v^*-u_y^*)/4\) evaluated at the lower node. On the smooth class of Section 3.4, the tau density satisfies \(\rho=1-(v-u_y)/4+O(h^2)\). A discrepancy in the lower trace enters (B5) with alternating sign only, without growth along the layer index. During the evolution the lower density is advanced by the same equation as the interior, so the trace is not frozen.
 
-\paperpoint Consistency of the initial data. Equation (B4) reproduces \(v_k\) on every edge by construction. Once the lower trace is supplied, \((u,\omega)\) represents the prescribed physical fields \((u,v)\). Changing the lower trace by \(\delta \omega_0\) and repeating the recurrence adds \(\delta\omega_k=(-1)^k\delta \omega_0\). Its adjacent values sum to zero, so the reconstructed initial \(v_k\) remains unchanged. This alternating auxiliary component can affect the subsequent evolution; the lower trace is therefore specified together with the physical initial data. All computations in Section 5 use the construction above.
+\paperpoint Consistency of the initial data. Equation (B4) reproduces \(v_k\) on every edge by construction. Once the lower trace is supplied, \((u,\rho)\) represents the prescribed physical fields \((u,v)\). Changing the lower trace by \(\delta\rho_0\) and repeating the recurrence adds \(\delta\rho_k=(-1)^k\delta\rho_0\). Its adjacent values sum to zero, so the reconstructed initial \(v_k\) remains unchanged. This alternating density component can affect the subsequent evolution; the lower trace is therefore specified together with the physical initial data. All computations in Section 5 use the construction above.
 \end{paperpoints}
 
 \section*{Appendix C. Operator compatibility and continuum expansions}
@@ -1247,7 +1287,7 @@ Using \(q_{k,x}=(u_k+u_{k-1}+hv_k)/4\) reduces the result to (42).
 
 For Centered-SD the definitions give
 \paperdisplay{q_{k,x}-r_{k,x}=h(1-\rho_k),\qquad u_k=2r_{k,x}+h(1-\rho_k).}{\tag{C4}}
-Subtracting the \(x\) derivatives of the two relations (44) and multiplying by \(-1/h\) yields (53). Combining twice the \(x\) derivative of the first relation in (44) with \(-h\) times (53) yields (65). The identity \(\Delta_h(2\partial_x^2\log f_k)=\partial_x(v_k+\Delta_hu_k)/2\) then gives the first equation in (49). Time differentiation of \(v_k=\Delta_hu_k+4-2(\rho_k+\rho_{k-1})\), followed by (53), produces the two neighbouring products in the second equation of (49). The second derivatives combine through \(-v_{k,xx}-2(\rho_{k,xx}+\rho_{k-1,xx})=-\partial_x^2\Delta_hu_k\).
+Subtracting the \(x\) derivatives of the two relations (44) and multiplying by \(-1/h\) yields (53). Subtracting \(h\) times (53) from twice the \(x\) derivative of the first relation (44) yields (65). The reconstruction gives \(\Delta_h(2\partial_x^2\log f_k)=\partial_x(v_k+\Delta_hu_k)/2\), so the lattice difference of (65) gives the first equation in (49). For the second equation, time differentiation of \(v_k=\Delta_hu_k+4-2(\rho_k+\rho_{k-1})\) allows us to substitute (53) and (65). The second derivatives combine through \(-v_{k,xx}-2(\rho_{k,xx}+\rho_{k-1,xx})=-\partial_x^2\Delta_hu_k\), giving the second equation in (49).
 
 \paperpoint Midpoint expansions. For smooth \(q\) sampled at the nodes and edges of the lattice,
 
@@ -1260,7 +1300,7 @@ and applying \(\partial_x\) and solving for \(v_t\) gives the correction \(-\tfr
 \paperpoint Centered reconstruction. The relation \(v_k=\Delta_hu_k+4-2(\rho_k+\rho_{k-1})\) expands as
 
 \paperdisplay{v=u_y+4(1-\rho)+\frac{h^2}{24}u_{yyy}-\frac{h^2}{2}\rho_{yy}+O(h^4),}{\tag{C7}}
-so on the smooth family with \(4(1-\rho)=v-u_y+O(h^2)\) the reconstructed second field is second-order accurate. The extra flux is \(h^2\rho^2/2=h^2[1/2-(v-u_y)/4+(v-u_y)^2/32]+O(h^4)\). Under the derivative bounds in Proposition 3.4, its lattice difference and subsequent \(x\) derivative are \(O(h^2)\), giving the first relation in (67). Differentiating (C7) in time and using \(-4\rho_t=-4\rho_{xx}+4\partial_x[(u+2a)\rho]\) from (53), followed by \(4(1-\rho)=v-u_y+O(h^2)\), gives the second relation in (67).
+so on the smooth family with \(4(1-\rho)=v-u_y+O(h^2)\) the reconstructed second field is second-order accurate. Up to a constant removed by differentiation, the extra flux is \(h^2(\rho^2-1)/2=h^2[(v-u_y)^2/32-(v-u_y)/4]+O(h^4)\). Under the derivative bounds in Proposition 3.4, its lattice difference and subsequent \(x\) derivative are \(O(h^2)\), giving the first relation in (67). Differentiating (C7) in time and using \(-4\rho_t=-4\rho_{xx}+4\partial_x[(u+2a)\rho]\) from (53), followed by \(4(1-\rho)=v-u_y+O(h^2)\), gives the second relation in (67).
 \end{paperpoints}
 
 \section*{Appendix D. Numerical implementation and supplementary experiments}
@@ -1270,11 +1310,11 @@ This appendix collects the conventions of the computations, the closures at the 
 \begin{paperpoints}
 \paperpoint \(x\) derivatives. The fixed-grid spatial and time-integrator comparisons use periodic Fourier operators on \([-L,L)\). For mode \(m\), their multipliers are \(\mathrm i\pi m/L\) for \(\widetilde{\partial}_x\) and \(-(\pi m/L)^2\) for \(\widetilde{\partial}_{xx}\). The first-derivative multiplier is set to zero at the Nyquist frequency, the second retains its value there, and products are evaluated pointwise. No filtering, dealiasing or artificial viscosity is applied in any run.
 
-\paperpoint Closures. Endpoint-SD advances \((u_k,v_k)\) with the prescribed lower value of \(u_t\) and a backward chain, so no upper datum is required. FD uses the same lower data and, at the upper end, the rule \(u_{N+1}=u^*_{N+1}+3e_N-3e_{N-1}+e_{N-2}\) with \(e_k=u_k-u^*_k\), together with its differentiated form when \(\dot u\) is needed. Centered-SD advances \((u_k,\omega_k)\), needs no upper ghost, and advances the lower \(\omega\) trace by the same equation as the interior.
+\paperpoint Closures. Endpoint-SD advances \((u_k,v_k)\) with the prescribed lower value of \(u_t\) and a backward chain, so no upper datum is required. FD uses the same lower data and, at the upper end, the rule \(u_{N+1}=u^*_{N+1}+3e_N-3e_{N-1}+e_{N-2}\) with \(e_k=u_k-u^*_k\), together with its differentiated form when \(\dot u\) is needed. Centered-SD advances \((u_k,\rho_k)\), needs no upper ghost, and advances the lower \(\rho\) trace by the same equation as the interior.
 
-\paperpoint Implicit step. Crank–Nicolson is solved by an Euler predictor followed by fixed-point iteration on the trapezoidal residual. The implementation advances the scaled field pair \((u,4\omega/h)\). In the notation of the field equations, the trapezoidal residual satisfies \(\max\{\|r_u\|_\infty,(4/h)\|r_\omega\|_\infty\}<2\times10^{-14}\) at termination. A control calculation with a stopping level of \(2\times10^{-15}\) changes the terminal error norms of Section 5.3 by at most \(8\times10^{-10}\).
+\paperpoint Implicit step. Crank–Nicolson is solved by an Euler predictor followed by fixed-point iteration on the trapezoidal residual. In density variables, the implementation advances the scaled field pair \((u,4(1-\rho))\). In the notation of the field equations, the trapezoidal residual satisfies \(\max\{\|r_u\|_\infty,4\|r_\rho\|_\infty\}<2\times10^{-14}\) at termination. A control calculation with a stopping level of \(2\times10^{-15}\) changes the terminal error norms of Section 5.3 by at most \(8\times10^{-10}\).
 
-\paperpoint Moving mesh. The longitudinal derivatives use the explicit mapped three-point formulas (83), with \(x_i=\xi_i+s_i\) and the discrete Jacobian defined there. The node motion adds \(\mathcal V\widetilde{\partial}_xu\) and \(\mathcal V\widetilde{\partial}_x\omega\) to the respective field derivatives, as in (84). The uniform-mesh results of Table 5 use the same realization with \(s_i=0\), \(J_i=1\) and \(\mathcal V=0\).
+\paperpoint Moving mesh. The longitudinal derivatives use the explicit mapped three-point formulas (83), with \(x_i=\xi_i+s_i\) and the discrete Jacobian defined there. The node motion adds \(\mathcal V\widetilde{\partial}_xu\) and \(\mathcal V\widetilde{\partial}_x\rho\) to the respective field derivatives, as in (84). The uniform-mesh results of Table 5 use the same realization with \(s_i=0\), \(J_i=1\) and \(\mathcal V=0\).
 \end{paperpoints}
 
 The control runs underlying Sections 5.3 and 5.4 are summarized below. They use the same Centered-SD state, grid and reference as the corresponding main runs, and a single quantity is changed in each row.
@@ -1475,4 +1515,3 @@ The authors confirm the work described has not been published before.
 \end{enumerate}
  
 \end{document}
-

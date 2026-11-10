@@ -416,9 +416,9 @@
 
 | 误差系数与主动选参 | 主动选参与持续动格大表 | 残差系数选参；13 参数六路线完整持续动格比较 | [入口](Workspaces/hs_error_theory_20260926/DYNAMIC_MESH_REPORT.html) |
 
-| DLW 论文主项目 | 理论与数值正文及双语论文排版 | Miwa连续化与Gram解同步构造、格点转换、PE／PF、Lax、连续极限及数值整合 | [正式整合稿](dlw-paper.html)；[既有稿](report/dlw_paper_draft.html)；[英文排版](report/dlw_paper_en_print.html)、[中文排版](report/dlw_paper_zh_print.html)；[目录](Workspaces/dlw_paper_20261009) |
+| DLW 论文主项目 | 理论与数值正文及双语论文排版 | Miwa连续化与Gram解同步构造、格点转换、PE／PF、Lax、连续极限及数值整合 | [正式整合稿](dlw-paper.html)；[Miwa文献与展开对照](report/dlw_miwa_literature_20261110.html)；[对照目录](Workspaces/paper_latex_20261027/miwa_literature_20261110)；[既有稿](report/dlw_paper_draft.html)；[英文排版](report/dlw_paper_en_print.html)、[中文排版](report/dlw_paper_zh_print.html)；[目录](Workspaces/dlw_paper_20261009) |
 
-| DLW 论文主项目 | 非线性表示与交错格点文献 | 主稿采用rho局部平均，保留rho/omega对照稿；SP/CD、mCH、CH的变量组织及精度证据比较 | [主稿整理记录](Workspaces/paper_latex_20261027/rho_main_20261108/README.md)；[omega试稿](report/dlw_csd_subsection_omega_20261108.html)；[rho试稿](report/dlw_csd_subsection_rho_20261107.html)；[试稿目录](Workspaces/paper_latex_20261027/csd_rho_subsection_20261107)；[文献报告](report/dlw_staggered_literature_20261108.html)；[文献目录](Workspaces/paper_latex_20261027/staggered_literature_20261108) |
+| DLW 论文主项目 | 非线性表示与交错格点文献 | 主稿采用rho局部平均，保留rho/omega对照稿；SP/CD、mCH、CH的变量组织及精度证据比较 | [主稿合并复核](Workspaces/paper_latex_20261027/rho_merge_20261110/README.md)；[omega试稿](report/dlw_csd_subsection_omega_20261108.html)；[rho试稿](report/dlw_csd_subsection_rho_20261107.html)；[试稿目录](Workspaces/paper_latex_20261027/csd_rho_subsection_20261107)；[文献报告](report/dlw_staggered_literature_20261108.html)；[文献目录](Workspaces/paper_latex_20261027/staggered_literature_20261108) |
 
 | DLW 论文主项目 | 空间格式数值比较与图文整合 | 四算例（A/D孤子、高斯、正弦）的RK4终态物理场；主稿Endpoint-SD/Centered-SD/FD；FE完整版本单独暂存；TeX修改回同步HTML | [主论文图文](dlw-paper.html)；[含FE完整暂存稿](report/dlw-paper-add-fem.html)；[FE算法与空间实验](report/dlw_fe_comparison_20261027.html)；[FE数据与核验](Workspaces/dlw_paper_20261009/fe_comparison_20261027/README.md)；[既有三格式数据](Workspaces/dlw_paper_20261009/report_refresh_20261024/README.md)；[既有图文](Workspaces/dlw_paper_20261009/spatial_ad_uv_20261025/README.md)；[图表独立审查](report/dlw_figtable_audit_20261025.html)；[并行稿归档](Paper/sources/dlw_y_lattice_20261018/INDEX.md) |
 

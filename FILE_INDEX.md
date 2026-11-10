@@ -416,7 +416,7 @@
 
 | 误差系数与主动选参 | 主动选参与持续动格大表 | 残差系数选参；13 参数六路线完整持续动格比较 | [入口](Workspaces/hs_error_theory_20260926/DYNAMIC_MESH_REPORT.html) |
 
-| DLW 论文主项目 | 理论与数值正文及双语论文排版 | Miwa连续化与Gram解同步构造、格点转换、PE／PF、Lax、连续极限及数值整合 | [正式整合稿](dlw-paper.html)；[Miwa文献与展开对照](report/dlw_miwa_literature_20261110.html)；[对照目录](Workspaces/paper_latex_20261027/miwa_literature_20261110)；[既有稿](report/dlw_paper_draft.html)；[英文排版](report/dlw_paper_en_print.html)、[中文排版](report/dlw_paper_zh_print.html)；[目录](Workspaces/dlw_paper_20261009) |
+| DLW 论文主项目 | 理论与数值正文及双语论文排版 | Miwa连续化与Gram解同步构造、格点转换、PE／PF、Lax、连续极限及数值整合 | [正式整合稿](dlw-paper.html)；[写作文献对照](report/dlw_writing_review_20261110.html)；[Miwa小节试稿](report/dlw_miwa_subsection_20261110.html)；[试稿目录](Workspaces/paper_latex_20261027/miwa_subsection_20261110)；[Miwa文献与展开对照](report/dlw_miwa_literature_20261110.html)；[既有稿](report/dlw_paper_draft.html)；[英文排版](report/dlw_paper_en_print.html)、[中文排版](report/dlw_paper_zh_print.html)；[目录](Workspaces/dlw_paper_20261009) |
 
 | DLW 论文主项目 | 非线性表示与交错格点文献 | 主稿采用rho局部平均，保留rho/omega对照稿；SP/CD、mCH、CH的变量组织及精度证据比较 | [主稿合并复核](Workspaces/paper_latex_20261027/rho_merge_20261110/README.md)；[omega试稿](report/dlw_csd_subsection_omega_20261108.html)；[rho试稿](report/dlw_csd_subsection_rho_20261107.html)；[试稿目录](Workspaces/paper_latex_20261027/csd_rho_subsection_20261107)；[文献报告](report/dlw_staggered_literature_20261108.html)；[文献目录](Workspaces/paper_latex_20261027/staggered_literature_20261108) |
 

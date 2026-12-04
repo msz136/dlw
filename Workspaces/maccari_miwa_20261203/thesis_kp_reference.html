@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>杨晓林硕士论文的 KP 约化对照</title>
+  <link rel="stylesheet" href="../gsg_project/dlw_report/_assets/package/dist/katex.min.css">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f9f8f4; color: #252622; font: 17px/1.8 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; }
+    main { max-width: 910px; margin: auto; padding: 3rem 2rem 4rem; }
+    h1, h2, h3 { line-height: 1.4; font-weight: 650; }
+    h1 { margin: 0 0 1.25rem; font-size: clamp(1.65rem, 4vw, 2.25rem); }
+    h2 { font-size: 1.28rem; margin: 2.1rem 0 .5rem; }
+    h3 { font-size: 1.05rem; margin: 1.4rem 0 .5rem; }
+    p { margin: .75rem 0; }
+    .math { overflow-x: auto; padding: .08rem .1rem; }
+    .katex { font-size: 1.07em; }
+    .katex-display { margin: .65rem 0; }
+    a { color: #1e5073; text-underline-offset: 3px; }
+    .refs, .appendix { border-top: 1px solid #d3d0c7; margin-top: 2.2rem; }
+    .refs { font-size: .94rem; }
+    @media (max-width: 650px) {
+      main { padding: 1.65rem 1rem 3rem; }
+      .math .katex { font-size: .98em; }
+    }
+    @media print {
+      body { background: white; }
+      main { max-width: none; padding: 0; }
+      .math { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="appendix" id="thesis-bridge">
+    <h2>杨晓林硕士论文的 KP 约化如何接到连续 Maccari</h2>
+    <p>杨晓林《两类非局域可积方程的精确解研究》第 2 章使用单分量 KP 的 Gram 族 <span class="m">\tau_s</span>。论文的式 (2.7) 选了含 <span class="m">D_{X_1}^3</span> 的正流，式 (2.10)–(2.11) 用于含混合导数和三阶项的非局域 Hirota–Maccari 方程。要得到 Yu–Xu 的连续系统，可沿用式 (2.8)–(2.9) 的 Gram 构造，从同一层级选低一阶的正流，并保留式 (2.7) 的负流。<a href="https://arxiv.org/pdf/1502.02759#page=7">Chen 等，引理 2.1，式 (27)–(28) 取移位参数为零</a></p>
+    <div class="math">
+      \begin{aligned}
+      (D_{X_1}^2-D_{X_2})\tau_1\cdot\tau_0&amp;=0,\\
+      \tfrac12 D_{X_1}D_{X_{-1}}\tau_0\cdot\tau_0
+      &amp;=\tau_0^2-\tau_1\tau_{-1}.
+      \end{aligned}\tag{B1}
+    </div>
+    <p>令 <span class="m">F=\tau_0,\ G=\tau_1,\ H=\tau_{-1}</span>，取 <span class="m">X_1=x,\ X_2=iT,\ X_{-1}=Y/2</span> 并固定高阶时间。对式 (2.9) 取零阶谱微分算子，选择 <span class="m">q_j=\bar p_j</span>、Hermitian 常数矩阵与成对振幅，便有 <span class="m">F=\bar F,\ H=\bar G</span>。这是局域共轭。此时式 (B1) 成为</p>
+    <div class="math">
+      \begin{aligned}
+      (iD_T+D_x^2)G\cdot F&amp;=0,\\
+      D_xD_YF\cdot F-F^2+G\bar G&amp;=0 .
+      \end{aligned}\tag{B2}
+    </div>
+    <p>取 <span class="m">u=G/F,\ v=2(\log|F|)_{xx}</span>，将第二式除以 <span class="m">F^2</span> 再对 <span class="m">x</span> 求导，常数项消失，得到 <span class="m">v_Y+(|u|^2)_x=0</span>。第一式给出 <span class="m">iu_T+u_{xx}+uv=0</span>。回到 <span class="m">T=t-y,\ Y=y</span> 即是 Yu–Xu 式 (5)。用共同因子 <span class="m">e^{-xY/2}</span> 乘 <span class="m">F,G,H</span>，也会把式 (B2) 写成原文式 (7)–(8) 的归一化。<span class="m">\tau_s</span> 的常数部分与层号无关，因此在指数项消失的一侧 <span class="m">G/F\to1</span>，给出非零背景的 Gram 解。</p>
+    <p>例如取任意 <span class="m">N</span> 个互异谱值 <span class="m">\Re P_i&gt;0</span>，论文 Gram 族在上述约化下明确写成</p>
+    <div class="math">
+      \begin{gathered}
+      \xi_i=P_ix+iP_i^2T+\frac{Y}{2P_i}+\xi_i^0,\\
+      \tau_s=\det_{1\le i,j\le N}\!\left[
+        \delta_{ij}+\left(-\frac{P_i}{\bar P_j}\right)^s
+        \frac{e^{\xi_i+\bar\xi_j}}{P_i+\bar P_j}\right].
+      \end{gathered}
+    </div>
+    <p>Cauchy 矩阵的积分表示保证 <span class="m">\tau_0&gt;0</span>。这个行列式适用于连续式 (5)，式 (8)–(9) 给出本稿固定格距的 <span class="m">N</span>-孤子构造。</p>
+
+    <h3>保留这套 Gram 核时的有限格距检验</h3>
+    <p>取 <span class="m">\alpha=\epsilon/2</span>，把一对相反 Miwa 方向的相对移位留成空间一步。记保留的空间因子与两个时间频率为</p>
+    <div class="math">
+      \begin{gathered}
+      L(p)=\frac{1+\alpha p}{1-\alpha p},\qquad
+      \Omega(p)=\frac{ip^2}{1-\alpha^2p^2},\\
+      W(p)=\frac{1}{2}\left(\frac1p+\alpha^2p\right).
+      \end{gathered}\tag{B3}
+    </div>
+    <p>在标准 Gram 表达式中保留核 <span class="m">1/(p_i+q_j)</span> 与层乘子 <span class="m">(-p_i/q_j)^s</span>。将相位取成</p>
+    <div class="math">
+      \begin{aligned}
+      E_{ij}={}&amp;[L(p_i)L(q_j)]^n\\
+      &amp;\cdot e^{(\Omega(p_i)-\Omega(q_j))T+(W(p_i)+W(q_j))Y}.
+      \end{aligned}
+    </div>
+    <p>在单位背景上用公共因子 <span class="m">e^{-n\epsilon Y/2}</span> 写回原文的双线性归一化。一个谱对时，式 (B3) 使 (32a,b) 的单指数系数恰为零，常数项和二次项也相消。两个谱对时，取 <span class="m">\epsilon=2</span>、<span class="m">p=q=(1/3,1/2)</span>、常数矩阵为单位阵、谱振幅为 <span class="m">1</span>，在 <span class="m">n=T=Y=0</span> 得到 (32a)、(32b) 左端依次为 <span class="m">1/2</span>、<span class="m">12</span>。这个直接保留原 Gram 核的 Miwa 尝试可以导出单谱对解，两个谱对的例子表明它未给出同一 Gram 族的普遍半离散关系。<a href="check_thesis_kp.py">精确核验脚本</a></p>
+
+    <details>
+      <summary>为什么选式 (B3) 的谱因子</summary>
+      <p>这是在分离谱因子、固定层乘子及零波数归一化下，由单指数项确定的。以 <span class="m">R=-p/q</span> 表示层乘子，<span class="m">L=L(p)L(q)</span> 表示这个指数的空间乘子。比较 (32a) 的单指数系数得到</p>
+      <div class="math">
+        \begin{aligned}
+        \Omega(p)-\Omega(q)
+        &amp;=\frac{i}{\epsilon^2}\,\frac{p-q}{p+q}\,
+            \bigl(L+L^{-1}-2\bigr).
+        \end{aligned}
+      </div>
+      <p>若 <span class="m">L(p)</span> 在零点解析且 <span class="m">L(0)=1</span>，可在上式对一般 <span class="m">p,q</span> 取 <span class="m">q\to0</span>。再设 <span class="m">s(p)=(L(p)-1)/(L(p)+1)</span>，代回两谱条件并约去公因子，得到 <span class="m">p\,s(q)=q\,s(p)</span>。故 <span class="m">s(p)=\alpha p</span>。以 <span class="m">L'(0)=\epsilon</span> 归一，给出 <span class="m">\alpha=\epsilon/2</span> 与式 (B3) 的 <span class="m">\Omega</span>。从 (32b) 的单指数系数同样得到 <span class="m">W(p)+W(q)=\tfrac12(1/p+1/q+\alpha^2(p+q))</span>。</p>
+    </details>
+  </section>
+
+</main>
+<script src="../gsg_project/dlw_report/_assets/package/dist/katex.min.js"></script>
+<script>
+  document.querySelectorAll(".math, .m").forEach(element => {
+    katex.render(element.textContent.trim(), element, {
+      displayMode: element.classList.contains("math"),
+      throwOnError: true
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yu–Xu 半离散 Maccari 系统的 Miwa 推导</title>
+  <link rel="stylesheet" href="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.css">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f9f8f4; color: #252622; font: 17px/1.8 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; }
+    main { max-width: 910px; margin: auto; padding: 3rem 2rem 4rem; }
+    h1, h2, h3 { line-height: 1.4; font-weight: 650; }
+    h1 { margin: 0 0 1.25rem; font-size: clamp(1.65rem, 4vw, 2.25rem); }
+    h2 { font-size: 1.28rem; margin: 2.1rem 0 .5rem; }
+    h3 { font-size: 1.05rem; margin: 1.4rem 0 .5rem; }
+    p { margin: .75rem 0; }
+    .math { overflow-x: auto; padding: .08rem .1rem; }
+    .katex { font-size: 1.07em; }
+    .katex-display { margin: .65rem 0; }
+    a { color: #1e5073; text-underline-offset: 3px; }
+    .refs, .appendix { border-top: 1px solid #d3d0c7; margin-top: 2.2rem; }
+    .refs { font-size: .94rem; }
+    details { margin: 1rem 0; }
+    details.appendix, details.refs { padding-top: .65rem; }
+    summary { color: #1e5073; cursor: pointer; font-weight: 600; }
+    @media (max-width: 650px) {
+      main { padding: 1.65rem 1rem 3rem; }
+      .math .katex { font-size: .98em; }
+    }
+    @media print {
+      body { background: white; }
+      main { max-width: none; padding: 0; }
+      .math { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>半离散 Maccari 的 Miwa 推导与 N 孤子</h1>
+  <p>固定空间格距 <span class="m">x_n=n\epsilon</span>。从同一离散 Pfaffian 取两个 Miwa 极限，得到 Yu–Xu 式 (32) 和任意 <span class="m">N</span> 的孤子解。</p>
+
+  <h2 id="equation-32">1. 两个小步给出式 (32)</h2>
+  <p>把 BKP 的一步乘子除以零波数的值，空间一步取 <span class="m">\lambda_i=e^{k_i}</span>。用帽号、勾号分别表示步长为 <span class="m">\delta,s</span> 的两个辅助移位，展开得</p>
+  <div class="math">
+    \begin{aligned}
+    \frac{\widehat E_i}{E_i}&amp;=1+\delta q_i+O(\delta^2),\\
+    \frac{\check E_i}{E_i}&amp;=1+s(p_i+q_i)+O(s^2),\\
+    q_i&amp;=\frac{i}{\epsilon^2}(\lambda_i+\lambda_i^{-1}-2).
+    \end{aligned}
+  </div>
+  <p>两个小步的连续方向分别是 <span class="m">\partial_t</span> 和 <span class="m">\partial_t+\partial_y</span>。在归一化后的两条有限式中，差商直接变为</p>
+  <div class="math">
+    \begin{aligned}
+    \frac{\widehat g_n f_n-g_n\widehat f_n}{\delta}
+      &amp;\longrightarrow D_t g_n\cdot f_n,\\
+    \frac{\check f_{n+1}f_n-f_{n+1}\check f_n}{s}
+      &amp;\longrightarrow (D_t+D_y)f_{n+1}\cdot f_n.
+    \end{aligned}
+  </div>
+  <p>短波的两个邻点系数趋于 <span class="m">1</span>，中心项留下 <span class="m">-2g_nf_n</span>，合起来就是 <span class="m">4\sinh^2(D_n/2)g_n\cdot f_n</span>。长波保留边上的对称乘积。于是得到原文的两式。</p>
+  <div class="math">
+    \begin{aligned}
+    \left(iD_t+\frac4{\epsilon^2}\sinh^2\!\frac{D_n}2\right)g_n\cdot f_n&amp;=0,\\
+    \frac4\epsilon(D_t+D_y)f_{n+1}\cdot f_n
+      +g_{n+1}\bar g_n+g_n\bar g_{n+1}&amp;=0.
+    \end{aligned}\tag{32}
+  </div>
+
+  <h2 id="tau-match">2. 同一个极限给出任意 N 的孤子解</h2>
+  <p>让两个小步累积为连续流。空间乘子保持为 <span class="m">\lambda_i</span>，相位因子直接变为</p>
+  <div class="math">E_i=E_i^0\lambda_i^n e^{q_it+p_iy},\qquad E_{i^\ast}=\bar E_i,\quad i=1,\ldots,N.</div>
+  <p>将这些因子放回原离散族的同一个 Pfaffian。核心 <span class="m">\mathcal B_n</span> 用于分母，分子只增添边框 <span class="m">d,\beta</span>。</p>
+  <div class="math">
+    f_n=\operatorname{Pf}(\mathcal B_n),
+    \qquad g_n=\operatorname{Pf}(d,\beta,\mathcal B_n).
+  </div>
+  <p>两条有限式由同一条 Pfaffian Plücker 恒等式给出，适用于任意阶数。Pfaffian 是矩阵条目的多项式，因此相位极限同时给出 <span class="m">f_n,g_n</span>，它们满足式 (32)。在 <span class="m">f_n\ne0</span> 的区域，物理场是</p>
+  <div class="math">
+    \begin{gathered}
+    u_n=\frac{g_n}{f_n},\\
+    v_n=\frac{2}{\epsilon^2}
+      \left(\frac{f_{n+1}f_{n-1}}{f_n^2}-1\right).
+    \end{gathered}
+  </div>
+  <p>由此得到原文式 (42) 的 <span class="m">N</span> 孤子解。<a href="https://doi.org/10.1103/PhysRevE.91.062902">Yu–Xu，式 (32)、(42)、(61)–(62) 和附录定理 1</a></p>
+
+  <details class="appendix" id="tau-data">
+    <summary>任意 N 的矩阵条目与指数和</summary>
+    <p>将 <span class="m">1,\ldots,N,1^\ast,\ldots,N^\ast</span> 顺次编号为 <span class="m">1,\ldots,2N</span>。核心的顺序为 <span class="m">\mathcal B_n=(A_1,\ldots,A_{2N},C_{2N},\ldots,C_1)</span>。简记 <span class="m">w_i=p_i+q_i</span>，未加星组的条目为</p>
+    <div class="math">
+      \begin{aligned}
+      (A_i,A_j)&amp;=i\frac{\lambda_i-\lambda_j}{1+\lambda_i\lambda_j}E_iE_j,\\
+      (A_i,A_{j^\ast})&amp;=-i\frac{\lambda_i+\bar\lambda_j}
+        {\lambda_i\bar\lambda_j-1}E_i\bar E_j,\\
+      (C_i,C_{j^\ast})&amp;=\frac{i\epsilon}{4(w_i+\bar w_j)}.
+      \end{aligned}
+    </div>
+    <p><span class="m">(A_{i^\ast},A_{j^\ast})=\overline{(A_i,A_j)}</span>。对两组索引均取 <span class="m">(A_i,C_j)=\delta_{ij}</span>、<span class="m">(d,A_i)=E_i</span>，只对未加星的 <span class="m">i</span> 取 <span class="m">(C_i,\beta)=1</span>。其余条目由反对称性补齐，未指定的独立条目为零。谱参数满足所列分母非零。</p>
+
+  <details>
+    <summary>可直接代入参数的指数和</summary>
+    <p>把未加星、加星的索引分别记为 <span class="m">I,J</span>，并令 <span class="m">I</span> 中的索引排在前面。对 <span class="m">s=0,1</span>，在所有满足所示计数条件的子集上求和。</p>
+    <div class="math">
+      \begin{gathered}
+      \tau_s=\sum_{\substack{S\subset I\cup J\\|S\cap I|-|S\cap J|=s}}
+      \ \prod_{\ell\in S}E_\ell
+      \prod_{\substack{\ell&lt;m\\\ell,m\in S}}b_{\ell m},\\
+      f_n=\tau_0,\qquad g_n=\tau_1 .
+      \end{gathered}
+    </div>
+    <p>空乘积取 <span class="m">1</span>，有星的一组取 <span class="m">b_{i^\ast j^\ast}=\overline{b_{ij}}</span>。其余两类系数是</p>
+    <div class="math">
+      \begin{aligned}
+      b_{ij}&amp;=-\frac{4(\lambda_i-\lambda_j)(w_i-w_j)}
+                        {\epsilon(1+\lambda_i\lambda_j)},\\
+      b_{ij^\ast}&amp;=-\frac{\epsilon(\lambda_i+\bar\lambda_j)}
+                    {4(\lambda_i\bar\lambda_j-1)(w_i+\bar w_j)} .
+      \end{aligned}
+    </div>
+    <p>这也说明了计数条件的来源：<span class="m">C</span> 块只配对不同组。分子 <span class="m">g</span> 的额外边框 <span class="m">\beta</span> 连接一个未加星索引，所以它的未加星数比加星数多一。</p>
+  </details>
+
+  <details>
+    <summary>一类对任意 N 都可选的正 τ 参数</summary>
+    <p>选互异的 <span class="m">s_i</span>，满足 <span class="m">\Re s_i&gt;0</span>。取足够小的 <span class="m">\delta&gt;0</span>，令 <span class="m">\lambda_i=(1+\delta s_i)/(1-\delta s_i)</span>，并选择互异的 <span class="m">w_i</span>，满足 <span class="m">\Re w_i&lt;0</span>。在这类参数上，<span class="m">f_n&gt;0</span>，物理场在所有实 <span class="m">y,t</span> 和整数格点上有定义。</p>
+    <p>令 <span class="m">B_{ij}=-\epsilon/[4(w_i+\bar w_j)]</span>，<span class="m">K_{ij}=E_i\bar E_j(\lambda_i+\bar\lambda_j)/(\lambda_i\bar\lambda_j-1)</span>。Cauchy 积分表示给出 <span class="m">B&gt;0</span>。若 <span class="m">H_{ij}=1/(s_i+\bar s_j)</span>、<span class="m">Z=\operatorname{diag}(s_i)</span>，则 <span class="m">H&gt;0</span>，而 <span class="m">K</span> 是 <span class="m">\delta^{-1}(H-\delta^2 ZHZ^\dagger)</span> 经振幅对角合同所得，故小 <span class="m">\delta</span> 时 <span class="m">K\ge0</span>。对核心矩阵的 <span class="m">C,C</span> 块取 Schur 补，得到</p>
+    <div class="math">
+      \begin{pmatrix}U&amp;-iG\\ iG^{\mathsf T}&amp;\bar U\end{pmatrix},
+      \qquad G=K+(B^{\mathsf T})^{-1}&gt;0,
+    </div>
+    <p>其中 <span class="m">U</span> 为反对称块。作保持共轭配对的合同，把 <span class="m">G</span> 归一为单位阵。消去该矩阵核方程中的第二组分量，得到 <span class="m">(I+U^\dagger U)x=0</span>（此处 <span class="m">U</span> 为归一后的块），所以核心非奇异。从所有振幅为零时的 <span class="m">f=1</span> 连续放大至所选振幅，得到 <span class="m">f&gt;0</span>。</p>
+  </details>
+  </details>
+
+  <details class="appendix" id="finite-proof">
+    <summary>离散恒等式与归一化的证明</summary>
+
+    <h3>零波数归一化与两个小步</h3>
+    <p>记 <span class="m">R_a(z)=(1+az)/(1-az)</span>。对未加星的谱值用 <span class="m">L_a(z)=R_a(z)/R_a(-i)</span>。在保留的 <span class="m">a=1</span> 方向上，<span class="m">L_1(z_i)=iR_1(z_i)=\lambda_i</span>。取 <span class="m">\eta=\delta/\epsilon^2</span>、<span class="m">b=(1-\eta)/(1+\eta)</span>，帽号移位是 <span class="m">T_bT_1^{-1}</span>。由于 <span class="m">r_i=R_1(z_i)=-i\lambda_i</span>，<span class="m">R_b(z_i)=(r_i+\eta)/(1+\eta r_i)</span>。勾号方向取 <span class="m">c=-i\epsilon s/8</span>、<span class="m">P_i=4i(p_i+q_i)/\epsilon</span>。于是两个精确乘子分别为</p>
+    <div class="math">
+      \begin{aligned}
+      \frac{L_b(z_i)}{L_1(z_i)}&amp;=
+       \frac{(1+i\eta/\lambda_i)(1-i\eta)}
+       {(1-i\eta\lambda_i)(1+i\eta)},\\
+      R_c(P_i)&amp;=\frac{1+(p_i+q_i)s/2}{1-(p_i+q_i)s/2}.
+      \end{aligned}
+    </div>
+    <p>展开即得正文的两个频率。将这两个乘子分别累乘，累计步长趋于 <span class="m">t-y,y</span>，便在固定的 <span class="m">\lambda_i^n</span> 上得到正文的 <span class="m">E_i</span>。</p>
+    <h3>共同的离散 Pfaffian</h3>
+    <p>取两组索引 <span class="m">I=\{1,\ldots,N\}</span>、<span class="m">J=\{1^\ast,\ldots,N^\ast\}</span>。以 <span class="m">\mathcal B_n=(A_1,\ldots,A_{2N},C_{2N},\ldots,C_1)</span> 表示核心的有序元素表，<span class="m">[L]=\operatorname{Pf}(L,\mathcal B_n)</span>。在谱分母非奇异时，取</p>
+    <div class="math">
+      \begin{aligned}
+      (A_i,A_j)&amp;=\frac{z_i-z_j}{z_i+z_j}\Phi_i\Phi_j,\qquad
+      (A_i,C_j)=\delta_{ij},\\
+      (C_i,C_j)&amp;=-\frac{\Psi_i\Psi_j}{P_i+P_j}\quad(i\in I,\ j\in J).
+      \end{aligned}
+    </div>
+    <p>同组的 <span class="m">(C_i,C_j)</span> 为零，反序条目按反对称性给出。取 <span class="m">(d,A_i)=\Phi_i</span>。在 <span class="m">I</span> 组令 <span class="m">(C_i,\beta)=\Psi_i</span>，在 <span class="m">J</span> 组令 <span class="m">(C_j,\gamma)=\Psi_j</span>。其余边框条目为零。记 <span class="m">F=[\,],\ Q=[d,\beta],\ H=[d,\gamma]</span>。<span class="m">T_a</span> 使 <span class="m">\Phi_i</span> 乘 <span class="m">R_a(z_i)</span>，<span class="m">S_c</span> 使 <span class="m">\Psi_i</span> 乘 <span class="m">R_c(P_i)</span>。</p>
+
+    <h3>两个有限关系</h3>
+    <p>令 <span class="m">\chi=(a+b)/(a-b)</span>。用 <span class="m">v\wedge w</span> 表示矩阵 <span class="m">(v_iw_j-w_iv_j)_{ij}</span>。一次 <span class="m">T_a</span> 的更新是 <span class="m">\Phi_a\wedge\Phi</span>。由于 <span class="m">\Phi_{ab}=\Phi+\chi(\Phi_a-\Phi_b)</span>，双移位的更新是 <span class="m">\chi\Phi_a\wedge\Phi_b</span>。取 <span class="m">d_a,d_b</span> 的边框为 <span class="m">\Phi_a,\Phi_b</span>，令 <span class="m">(d,d_a)=(d,d_b)=1,\ (d_b,d_a)=\chi^{-1}</span>。于是</p>
+    <div class="math">
+      \begin{gathered}
+      F_a=[d,d_a],\quad Q_a=[d_a,\beta],\\
+      F_b=[d,d_b],\quad Q_b=[d_b,\beta],\\
+      F_{ab}=\chi[d_b,d_a],\quad Q_{ab}=\chi[d,d_b,d_a,\beta].
+      \end{gathered}
+    </div>
+    <p>对 <span class="m">(d,d_b,d_a,\beta)</span> 使用四边框 Pfaffian Plücker 恒等式</p>
+    <div class="math">
+      \begin{aligned}
+      F[e_1,e_2,e_3,e_4]&amp;=[e_1,e_2][e_3,e_4]\\
+      &amp;\quad -[e_1,e_3][e_2,e_4]+[e_1,e_4][e_2,e_3],
+      \end{aligned}
+    </div>
+    <p>得到 <span class="m">FQ_{ab}-QF_{ab}=\chi(F_bQ_a-F_aQ_b)</span>，也就是离散 BKP 的波函数关系。<a href="https://arxiv.org/pdf/1612.04711#page=16">Fu–Nijhoff，式 (4.10)</a></p>
+    <p>对第二组移位，<span class="m">R_c(P_i)R_c(P_j)-1=2c(P_i+P_j)/((1-cP_i)(1-cP_j))</span>。第二块因此作秩二更新 <span class="m">-2c\,\beta_c\wedge\gamma_c</span>，其中边框振幅为 <span class="m">\Psi_i/(1-cP_i)</span>。对 <span class="m">(d,d_1,\beta_c,\gamma_c)</span> 用同一个 Plücker 恒等式，即得</p>
+    <div class="math">
+      \begin{aligned}
+      (S_cF_{n+1})F_n-F_{n+1}(S_cF_n)
+      &amp;=2c\bigl(Q_{n+1}^{[c]}H_n^{[c]}\\[-1pt]
+      &amp;\hphantom{=2c\bigl(}{}-Q_n^{[c]}H_{n+1}^{[c]}\bigr).
+      \end{aligned}
+    </div>
+
+    <h3>在有限式上使用归一化</h3>
+    <p>令 <span class="m">\omega_a=1/R_a(-i)</span>，以 <span class="m">\Pi</span> 表示第一组方向累积的 <span class="m">\omega_a</span> 乘积。未加星的一组取 <span class="m">\mu_i=\Pi\Psi_i</span>，有星的一组取 <span class="m">\mu_j=\Pi^{-1}\Psi_j</span>。将核心元素 <span class="m">A_i,C_i</span> 分别乘 <span class="m">\mu_i,\mu_i^{-1}</span>，将边框 <span class="m">\beta,\gamma</span> 分别乘 <span class="m">\Pi,\Pi^{-1}</span>。在这组条目中，平面因子是 <span class="m">E_i=\mu_i\Phi_i</span>，跨组的 <span class="m">(C_i,C_j)=-1/(P_i+P_j)</span> 与归一化矩阵条目一致。核心缩放的乘积为 <span class="m">1</span>。</p>
+    <p>记归一化后的三个 Pfaffian 为 <span class="m">f,g,h</span>。它们在一次 <span class="m">T_a</span> 移位中相对原来的 <span class="m">F,Q,H</span> 分别多乘 <span class="m">1,\omega_a,\omega_a^{-1}</span>。把这些因子代入有限波函数关系得到</p>
+    <div class="math">
+      \begin{aligned}
+      f g_{ab}-\omega_a\omega_b g f_{ab}
+      &amp;=\chi\bigl(\omega_b f_b g_a-\omega_a f_a g_b\bigr).
+      \end{aligned}
+    </div>
+    <p>取 <span class="m">a=1</span>、<span class="m">b=(1-\eta)/(1+\eta)</span>，有 <span class="m">\omega_a=i,\ \omega_b=(i+\eta)/(1+i\eta),\ \chi=1/\eta</span>。把 <span class="m">b</span> 下标写成一次空间移位加一个帽号，乘开 <span class="m">1+i\eta</span>，把格点下标移回 <span class="m">n</span>，即得式 (A1)。</p>
+    <p>混合恒等式右端乘积的两个方向分别带 <span class="m">\omega_1=i</span> 和 <span class="m">\omega_1^{-1}=-i</span>，故原来的源乘积差等于 <span class="m">-i(g_{n+1}^{[c]}h_n^{[c]}+g_n^{[c]}h_{n+1}^{[c]})</span>。取 <span class="m">c=-i\epsilon s/8</span> 后，前因子 <span class="m">-2ic=-\epsilon s/4</span>，即式 (A2) 的系数。归一化边框在 <span class="m">I</span> 组的条目为 <span class="m">(1-cP_i)^{-1}=(1-w_i s/2)^{-1}</span>。</p>
+
+    <h3>共轭约化与原文条目</h3>
+    <p>取 <span class="m">z_{i^\ast}=\bar z_i,\ P_{i^\ast}=-\bar P_i</span>，初始振幅配对共轭。<span class="m">\delta,s</span> 为实数，<span class="m">c</span> 为纯虚数，两组 <span class="m">E_i</span> 与边框保持共轭配对。共轭后交换两组核心索引的置换符号为正，且 <span class="m">\beta,\gamma</span> 交换，故 <span class="m">f=\bar f,\ h=\bar g</span>。</p>
+    <p>由 <span class="m">r_i=-i\lambda_i</span> 还得到同组条目 <span class="m">(A_i,A_j)=i(\lambda_i-\lambda_j)E_iE_j/(1+\lambda_i\lambda_j)</span>。有星的一组用共轭，混合条目见上面的矩阵条目，其余是 <span class="m">\delta_{ij}</span>、<span class="m">(d,A_i)=E_i</span> 与原文的边框常数。原文附录采用单位格距系数，<span class="m">\epsilon=1</span> 时，这就是其 (A4a)–(A4f)。原文顺排 <span class="m">C_1,\ldots,C_{2N}</span>，相对于这里的归一化，两条 Pfaffian 共有一个排序符号 <span class="m">(-1)^N</span>。展开常数项归一后的 <span class="m">f</span> 即得原文跨组系数</p>
+    <div class="math">
+      b(i,j^\ast)=-\frac{\epsilon(\lambda_i+\bar\lambda_j)}
+      {4(\lambda_i\bar\lambda_j-1)(w_i+\bar w_j)} .
+    </div>
+
+    <h3>物理归一化后的有限式</h3>
+    <p>短波有限式为</p>
+    <div class="math">
+      \begin{aligned}
+      0={}&amp;i\,\frac{\widehat g_n f_n-g_n\widehat f_n}{\delta}\\
+      &amp;+\frac{(1+i\eta)\widehat g_{n+1}f_{n-1}
+        +(1-i\eta)g_{n-1}\widehat f_{n+1}}{\epsilon^2}\\
+      &amp;-\frac{\widehat g_n f_n+g_n\widehat f_n}{\epsilon^2}.
+      \end{aligned}\tag{A1}
+    </div>
+    <p>长波有限式为</p>
+    <div class="math">
+      \begin{aligned}
+      0={}&amp;\frac{4}{\epsilon}
+        \frac{\check f_{n+1}f_n-f_{n+1}\check f_n}{s}\\
+      &amp;+g_{n+1}^{[s]}\overline{g_n^{[s]}}
+        +g_n^{[s]}\overline{g_{n+1}^{[s]}}.
+      \end{aligned}\tag{A2}
+    </div>
+    <p>这里 <span class="m">g^{[s]}</span> 的边框在第 <span class="m">i</span> 个谱值处用 <span class="m">(1-w_i s/2)^{-1}</span>，故 <span class="m">s\to0</span> 时直接回到 <span class="m">g</span>。式 (A1)–(A2) 分别给出正文中的两个差商及其余项。</p>
+  </details>
+
+  <details class="refs">
+    <summary>来源与核验</summary>
+    <p>G.-F. Yu and Z.-W. Xu, <i>Dynamics of a differential-difference integrable (2+1)-dimensional system</i>, Phys. Rev. E 91, 062902 (2015)，§II–III 与附录。<a href="https://doi.org/10.1103/PhysRevE.91.062902">DOI</a></p>
+    <p>W. Fu and F. W. Nijhoff, <i>Direct linearizing transform for three-dimensional discrete integrable systems</i>, Proc. R. Soc. A 473, 20160915 (2017)，式 (4.7)、(4.10) 与 §6 的 BKP 因子。<a href="https://arxiv.org/abs/1612.04711">arXiv</a></p>
+    <p>J. Chen、Y. Chen、B.-F. Feng、K.-I. Maruno 与 Y. Ohta，<i>An integrable semi-discretization of the coupled Yajima–Oikawa system</i>，引理 3.1，式 (25)–(27)。<a href="https://arxiv.org/abs/1509.06996">arXiv</a></p>
+    <p>用高斯有理数在 <span class="m">N=1,2,3</span> 和三个格点核验有限 BKP 式、混合移位、两个流、共轭条件及式 (32)、(42)。取 <span class="m">\epsilon=1,\,2/3</span>，另作十八组比较，分别按原文附录条目与原文指数式计算 τ，均与上述归一化一致。同样十八组参数也通过式 (A1) 与式 (A2) 的有限形式核验。<a href="../Workspaces/maccari_miwa_20261203/check_fay.py">核验脚本</a></p>
+  </details>
+</main>
+<script src="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.js"></script>
+<script>
+  document.querySelectorAll(".math, .m").forEach(element => {
+    katex.render(element.textContent.trim(), element, {
+      displayMode: element.classList.contains("math"),
+      throwOnError: true
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>从硕论的 KP 层级到半离散 Maccari</title>
+  <link rel="stylesheet" href="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.css">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #faf9f5; color: #222a2c; font: 17px/1.8 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; }
+    main { max-width: 920px; margin: auto; padding: 3.25rem 2rem 4rem; }
+    h1, h2, h3, summary { line-height: 1.45; font-weight: 650; }
+    h1 { margin: 0 0 1.15rem; font-size: clamp(1.68rem, 4vw, 2.35rem); }
+    h2 { margin: 2.15rem 0 .65rem; font-size: 1.3rem; }
+    h3 { margin: 1.45rem 0 .5rem; font-size: 1.08rem; }
+    p { margin: .75rem 0; }
+    a { color: #21536e; text-underline-offset: .17em; }
+    .lead { font-size: 1.06em; }
+    .math { overflow-x: auto; padding: .1rem .15rem; }
+    .katex { font-size: 1.05em; }
+    .katex-display { margin: .65rem 0; }
+    .math .katex-display > .katex { display: inline-block; min-width: max-content; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; line-height: 1.65; }
+    th, td { border-bottom: 1px solid #d5d9d7; text-align: left; padding: .6rem .75rem; vertical-align: top; }
+    th { border-top: 1px solid #aebdba; background: #eff2ee; }
+    td:first-child { width: 24%; }
+    details { margin-top: 1.7rem; border-top: 1px solid #ccd3d0; padding-top: .75rem; }
+    summary { color: #21536e; cursor: pointer; }
+    .refs { font-size: .95em; }
+    @media (max-width: 650px) {
+      main { padding: 1.55rem 1rem 3rem; }
+      .math .katex { font-size: .96em; }
+      th, td { padding: .5rem .45rem; }
+      td:first-child { width: 29%; }
+    }
+    @media print {
+      body { background: white; }
+      main { max-width: none; padding: 0; }
+      .math { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>从硕论的 KP 层级到半离散 Maccari</h1>
+  <p class="lead">杨晓林硕论所用的 KP 层级和 DLW 稿可以共用一个完全离散起点，即标量 Hirota–Miwa 方程及其 Gram 族。对 Maccari，先把两条相反的 Miwa 方向配成一步，再取 B 型约化及两个谱尺度。所得的两条有限双线性关系在 Miwa 极限下正好给出 Yu–Xu 式 (32a,b)。同一约化也给出原文形式的任意 <span class="m">N</span> 孤子。</p>
+  <p>硕论中的简称 HM 指非局域 Hirota–Maccari。这里接的是它在式 (2.7)–(2.9) 所用的 KP 层级。硕论随后在式 (2.10)–(2.11) 选取非局域三阶约化。<a href="file:///D:/xwechat_files/wxid_gy3b65vxkizg12_ddb1/msg/file/2026-12/20260701084333.pdf#page=16">硕论第 6–7 页</a> · <a href="dlw_miwa_subsection_20261110.html">DLW 的 Miwa 小节</a></p>
+
+  <h2 id="thesis-parent">1. 硕论的正、负流来自哪一式</h2>
+  <p>令 <span class="m">T_\alpha</span> 为参数 <span class="m">\alpha</span> 的移位，下标表示相应移位。DLW 稿的母式是</p>
+  <div class="math">
+    (\alpha-\beta)\tau_{\alpha\beta}\tau_\gamma
+    +(\beta-\gamma)\tau_{\beta\gamma}\tau_\alpha
+    +(\gamma-\alpha)\tau_{\alpha\gamma}\tau_\beta=0 .
+  </div>
+  <p>它的 Gram 项 <span class="m">\rho_i\sigma_j/(p_i+q_j)</span> 在 <span class="m">T_\alpha</span> 下乘 <span class="m">(\alpha+q_j)/(\alpha-p_i)</span>。所以取 <span class="m">\tau_\ell=T_0^{-\ell}\tau</span> 就得到硕论式 (2.9) 的层乘子 <span class="m">(-p_i/q_j)^\ell</span>。大参数 <span class="m">T_\alpha</span> 生成正时间，近零的相对移位 <span class="m">T_\beta T_0^{-1}</span> 生成 <span class="m">X_{-1}</span>。</p>
+  <p>在母式取 <span class="m">\gamma=0</span>、<span class="m">\alpha\to\infty</span>，得同一条有限关系</p>
+  <div class="math">
+    D_{X_1}(T_\beta\tau)\cdot(T_0\tau)
+    +\beta\big[(T_\beta T_0\tau)\tau-(T_\beta\tau)(T_0\tau)\big]=0.
+  </div>
+  <p>这条式子在 <span class="m">\beta=\infty</span> 的展开给出硕论式 (2.7) 的三阶正流，也给出同一层级的低一阶流 <span class="m">(D_{X_1}^2-D_{X_2})\tau_{\ell+1}\cdot\tau_\ell=0</span>。在 <span class="m">\beta=0</span> 对相对移位展开，给出式 (2.7) 的负流 <span class="m">(D_{X_1}D_{X_{-1}}-2)\tau_\ell\cdot\tau_\ell=-2\tau_{\ell+1}\tau_{\ell-1}</span>。<a href="#thesis-expansion">展开细节</a></p>
+
+  <h2 id="to-32">2. 同一个母式怎样给出式 (32)</h2>
+  <p>这次保留原问题的空间一步。把 <span class="m">T_{1/a}T_{-1/a}^{-1}</span> 视为一个 B 型步，Gram 矩阵在配对格点上化为反对称矩阵加一个秩一项，行列式因此是 Pfaffian 的平方。将同一谱分成两个尺度，一组负责空间移位和短波，另一组负责横向源。配对后的两种移位作用在同一个 Pfaffian，给出第 1、2 条双线性关系。<a href="#b-reduction">配对与谱极限</a> · <a href="https://arxiv.org/pdf/1307.8294#page=7">Doliwa 的离散 B 型约化</a></p>
+  <p>保留 <span class="m">x_n=n\epsilon</span>。短波方向用一个与空间步接近的相对步，长波方向用近零谱簇的合成步。取两个连续方向分别为 <span class="m">\partial_t</span> 与 <span class="m">\partial_t+\partial_y</span>。空间乘子按零波数归一化，直接得到原文记号中的 <span class="m">f,g</span>。</p>
+  <div class="math">
+    \begin{aligned}
+    iD_t g_n\cdot f_n+
+    \frac{g_{n+1}f_{n-1}+g_{n-1}f_{n+1}-2g_nf_n}{\epsilon^2}&=0,\\[2pt]
+    \frac4\epsilon(D_t+D_y)f_{n+1}\cdot f_n+
+    g_{n+1}\bar g_n+g_n\bar g_{n+1}&=0.
+    \end{aligned}\tag{32}
+  </div>
+  <p>两个极限同时作用在矩阵条目上。分母取核心 Pfaffian，分子取同一核心加两条边框。取 <span class="m">N</span> 对共轭谱值时，平面因子为</p>
+  <div class="math">
+    E_j=E_j^0\lambda_j^n e^{q_jt+p_jy},
+    \qquad
+    q_j=\frac{i}{\epsilon^2}(\lambda_j+\lambda_j^{-1}-2).
+  </div>
+  <p>固定 <span class="m">\epsilon&gt;0</span>，所得 τ 与 Yu–Xu 的式 (61)–(62) 相同。单位格距的核心与边框对应其 (A4)–(A6)。恒等式对任意矩阵阶数成立，给出任意 <span class="m">N</span> 的亮孤子族。取谱分母非零，物理场在 <span class="m">f_n\ne0</span> 处由 <span class="m">u_n=g_n/f_n</span> 和 <span class="m">v_n=2(f_{n+1}f_{n-1}/f_n^2-1)/\epsilon^2</span> 给出。<a href="maccari_miwa_derivation_20261203.html#tau-data">完整 τ 条目与正 τ 谱条件</a> · <a href="https://doi.org/10.1103/PhysRevE.91.062902">Yu–Xu 原文</a></p>
+
+  <h2 id="ds-short">3. 独立推导&nbsp;·&nbsp;Tsuchida 的第一条离散 DS 基本流</h2>
+  <p>Tsuchida 第二篇论文的空间与时间线性问题 (2.1)、(2.3) 联立，相容性给出 (2.4)。把他原式中的短波、伴随短波、格点权重分别记成 <span class="m">Q,R,A</span>，取</p>
+  <div class="math">
+    T=t-y,\quad Y=y,\quad \sigma=-T/\epsilon^2,\quad
+    c=2,\quad Q=u,\quad R=\frac{\epsilon}{2}\bar u,\quad
+    A=1+\frac{\epsilon^2}{2}v .
+  </div>
+  <p>令 <span class="m">J_n=u_{n+1}\bar u_n+u_n\bar u_{n+1}</span>，下标 <span class="m">+,-</span> 表示格点加一、减一。短波和权重的相容式直接化为</p>
+  <div class="math">
+    i u_T+\frac{A(u_++u_-)-2u}{\epsilon^2}=0,\qquad
+    (\log A)_Y=-\frac{\epsilon}{4}(J_n-J_{n-1}).
+  </div>
+  <p>这就是固定格距下的式 (42)。在 <span class="m">A&gt;0</span> 的分支取 <span class="m">A=f_+f_-/f^2</span>、<span class="m">g=uf</span>。第一式乘 <span class="m">f^2</span> 即 (32a)。第二式对格点积一次，得 <span class="m">[\log(f_+/f)]_Y=-\epsilon J_n/4</span>，积分产生的格点常数可由 <span class="m">f,g</span> 同乘 <span class="m">e^{n b(T,Y)}</span> 吸收。再乘 <span class="m">f_+f</span> 即 (32b)。<a href="https://arxiv.org/pdf/2007.10382#page=5">Tsuchida，式 (2.1)–(2.4)</a> · <a href="https://arxiv.org/pdf/2007.10382#page=13">式 (3.10) 与 Yu–Xu 的对应</a></p>
+  <p>同一线性问题有任意 <span class="m">N</span> 的有限秩构造。把上面的反对称核心代入逆矩阵公式，就能同时构造两个短波和三个辅助波函数。所得 <span class="m">f,g</span> 与 Yu–Xu 相同。<a href="#ds-proof">从矩阵到 Lax 波函数</a></p>
+  <p>保持 <span class="m">u,v</span> 光滑并令 <span class="m">\epsilon\to0</span>，邻点和给出 <span class="m">u_{xx}</span>，而 <span class="m">J_n-J_{n-1}=2\epsilon(|u|^2)_x+O(\epsilon^3)</span>。因此共同的连续极限是</p>
+  <div class="math">
+    iu_t+u_{xx}+uv=0,\qquad v_t+v_y+(|u|^2)_x=0.\tag{5}
+  </div>
+
+  <h2 id="options">4. 可采用的三个起点</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="三种可用的推导起点">
+    <table>
+      <thead><tr><th scope="col">从哪里起笔</th><th scope="col">要做的变换</th><th scope="col">得到的结果</th></tr></thead>
+      <tbody>
+        <tr><td>标量 Hirota–Miwa</td><td>回到硕论 KP 流的有限关系，作成对移位、B 型约化及两个 Miwa 极限</td><td>式 (32) 与任意 <span class="m">N</span>。与 DLW 共用完全离散母式。</td></tr>
+        <tr><td>BKP 的有限式或半离散流</td><td>直接从 B 型关系起笔。若采用 Chen 等的引理 3.1，保留两个连续方向，再作物理归一化</td><td>式 (32) 与任意 <span class="m">N</span>。<a href="maccari_miwa_derivation_20261203.html">两步 Miwa 稿</a> · <a href="https://arxiv.org/pdf/1509.06996#page=6">Chen 等，式 (25)–(27)</a></td></tr>
+        <tr><td>Tsuchida 的 DS 线性问题</td><td>取第一条基本流，作共轭约化、剪切和尺度变换，再引入 τ</td><td>式 (32) 与任意 <span class="m">N</span>。从 Lax 相容性独立推出方程。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>写入正文时可从第 1 项交代与 DLW 和硕论的共同起点，紧接第 2 项的短推导。成对约化的矩阵细节可置于附录。此前两谱对的检验约束的是直接保留硕论原 Cauchy 核与层乘子的采样。这里在共同母式上选取 B 型分支，双线性推导与相应的 τ 构造都由该分支给出。<a href="../Workspaces/maccari_miwa_20261203/thesis_kp_reference.html">原采样的检验</a></p>
+
+  <details id="thesis-expansion">
+    <summary>附录 A · 从同一条有限关系恢复硕论式 (2.7)</summary>
+    <p>取 <span class="m">Z=T_0</span>、<span class="m">G=\tau</span>、<span class="m">F=Z\tau</span>。正向以 <span class="m">h=1/\beta</span> 展开，<span class="m">T_\beta=\exp(\sum_{k\ge1} h^k\partial_{X_k}/k)</span>。把有限关系的两因子平移到共同中点，算子变成</p>
+    <div class="math">
+      \left[D_{X_1}e^{L}-\frac{2}{h}\sinh L\right]G\cdot F=0,
+      \qquad L=\frac12\sum_{k\ge1}\frac{h^k}{k}D_{X_k}.
+    </div>
+    <p><span class="m">h</span> 的一阶和二阶系数依次是 <span class="m">(D_{X_1}^2-D_{X_2})/2</span> 和 <span class="m">(D_{X_1}^3+3D_{X_1}D_{X_2}-4D_{X_3})/12</span>。后一条就是硕论的正流。负向取 <span class="m">S=T_\beta Z^{-1}</span>，在有限关系中整体移回 <span class="m">Z^{-1}</span>，得到</p>
+    <div class="math">
+      D_{X_1}(S\tau)\cdot\tau
+      +\beta\big[(ZS\tau)(Z^{-1}\tau)-(S\tau)\tau\big]=0 .
+    </div>
+    <p><span class="m">S=1+\beta\partial_{X_{-1}}+O(\beta^2)</span>，除以 <span class="m">\beta</span> 后取极限，就是硕论的负流。由正、负两端的乘子展开也得到式 (2.9) 的 <span class="m">p^k,\,(-1)^{k+1}q^k</span> 以及 <span class="m">1/p,\,1/q</span> 相位系数。</p>
+    <p>连续 Maccari 可取同一层级的低阶正流和负流，设 <span class="m">X_1=x,\ X_2=i(t-y),\ X_{-1}=y/2</span>，再作局域共轭约化。这给出连续式 (5) 的 Gram 解，其中硕论型行列式对应非零短波背景。<a href="../Workspaces/maccari_miwa_20261203/thesis_kp_reference.html">连续约化与 τ</a></p>
+  </details>
+
+  <details id="b-reduction">
+    <summary>附录 B · 标量 Gram 的成对约化、两尺度与 Miwa 极限</summary>
+    <h3>成对移位</h3>
+    <p>在同一个 Hirota–Miwa Gram 族取行、列谱相同，均记为 <span class="m">\xi_i</span>。行、列平面因子在基点相等。令 <span class="m">K^{\mathsf T}=-K</span>，把常数 <span class="m">2\xi_i</span> 纳入行振幅。用 <span class="m">\mathcal T_p=T_pT_{-p}^{-1}</span> 表示 B 型一步。行、列因子在 <span class="m">\mathcal T_p</span> 下同乘 <span class="m">(p+\xi_i)/(p-\xi_i)</span>，所以继续相等，记为 <span class="m">\Xi_i</span>。Gram 矩阵为</p>
+    <div class="math">
+      \begin{aligned}
+      \Omega_{ij}&amp;=K_{ij}+\frac{2\xi_i}{\xi_i+\xi_j}\,\Xi_i\Xi_j
+                    =M_{ij}+\Xi_i\Xi_j,\\
+      M_{ij}&amp;=K_{ij}+\frac{\xi_i-\xi_j}{\xi_i+\xi_j}\,\Xi_i\Xi_j .
+      \end{aligned}
+    </div>
+    <p><span class="m">\Xi^{\mathsf T}M^{-1}\Xi=0</span>，故行列式引理给出 <span class="m">\det\Omega=\det M=(\operatorname{Pf}M)^2</span>，奇异点也由多项式恒等式覆盖。在参数 <span class="m">a=1/p</span> 的配对步中记 <span class="m">R_a(z)=(1+az)/(1-az)</span>。用 <span class="m">v\wedge w=vw^{\mathsf T}-wv^{\mathsf T}</span>，则 <span class="m">M_a-M=\Xi_a\wedge\Xi</span>。这是配对移位后的矩阵更新。<a href="https://arxiv.org/pdf/1612.04711">Fu–Nijhoff，AKP 的 Gram 核与 BKP 的 Pfaffian 核</a></p>
+
+    <h3>两种移位来自同一个配对格</h3>
+    <p>取 <span class="m">2N</span> 个 <span class="m">A_i</span> 指标和 <span class="m">2N</span> 个 <span class="m">C_i</span> 指标，各分未加星组、加星组。常数块取 <span class="m">K_{AA}=K_{CC}=0,\ K_{AC}=I</span>。在两个块分别取下列谱和值，令 <span class="m">\rho\to0</span>。</p>
+    <div class="math">
+      \begin{array}{c|c|c}
+        &amp;\xi_i&amp;\Xi_i\\ \hline
+        A_i&amp;z_i&amp;\Phi_i\\
+        C_i&amp;\rho(s_i+\rho P_i)&amp;\sqrt{-\rho/2}\,\Psi_i
+      \end{array}
+      \qquad s_i=\begin{cases}1,&amp;i\text{ 未加星},\\-1,&amp;i\text{ 加星}.\end{cases}
+    </div>
+    <p><span class="m">AA</span> 块保留 <span class="m">(z_i-z_j)\Phi_i\Phi_j/(z_i+z_j)</span>，<span class="m">AC</span> 块趋于 <span class="m">I</span>。<span class="m">CC</span> 块只保留未加星与加星的配对，条目为 <span class="m">-\Psi_i\Psi_j/(P_i+P_j)</span>，由异号谱值的分母 <span class="m">\rho^2(P_i+P_j)</span> 抵消振幅小量得到。</p>
+    <ul>
+      <li>固定 <span class="m">a</span> 的配对步使 <span class="m">\Phi_i</span> 乘 <span class="m">R_a(z_i)</span>，<span class="m">\Psi_i</span> 的乘子趋于 1。</li>
+      <li>取 <span class="m">p_\pm=\rho(1\pm\rho/c)</span>，用合成步 <span class="m">\mathcal S_c=\mathcal T_{p_+}\mathcal T_{p_-}^{-1}</span>。代入谱值，两组 <span class="m">C_i</span> 的乘子都趋于 <span class="m">-R_c(P_i)</span>，<span class="m">A_i</span> 的乘子趋于 1。<span class="m">CC</span> 条目用乘子两两相乘，共同负号消去，故以 <span class="m">\Psi_i\mapsto R_c(P_i)\Psi_i</span> 记这个步。</li>
+    </ul>
+    <p>这里先在固定非零 <span class="m">c</span> 下取谱极限，再作 <span class="m">c\to0</span> 的 Miwa 展开。所有式子按所示谱分母非零取值。</p>
+
+    <h3>从两个更新到原双线性式</h3>
+    <p>记 <span class="m">d</span> 为只在 <span class="m">A</span> 块非零的振幅列。记 <span class="m">\beta,\gamma</span> 为只在 <span class="m">C</span> 块未加星和加星的位置分别填 <span class="m">-\Psi_i</span> 的边框列。令 <span class="m">F=\operatorname{Pf}M</span>、<span class="m">G=\operatorname{Pf}(d,\beta,M)</span>、<span class="m">H=\operatorname{Pf}(d,\gamma,M)</span>，用共有符号归一化常数项。固定 <span class="m">a</span> 的步更新 <span class="m">d_a\wedge d</span>，合成步更新 <span class="m">-2c\,\beta_c\wedge\gamma_c</span>，后者把边框振幅替换为 <span class="m">-\Psi_i/(1-cP_i)</span>。四边框 Pfaffian Plücker 恒等式给出</p>
+    <div class="math">
+      \begin{aligned}
+      FG_{ab}-GF_{ab}&amp;=\frac{a+b}{a-b}\big(F_bG_a-F_aG_b\big),\\
+      (\mathcal S_c F_{n+1})F_n-F_{n+1}(\mathcal S_c F_n)
+         &amp;=2c\big(G_{n+1}^{[c]}H_n^{[c]}-G_n^{[c]}H_{n+1}^{[c]}\big),
+      \end{aligned}
+    </div>
+    <p>其中 <span class="m">[c]</span> 表示使用上述替换后的边框。第一式保留 <span class="m">a=1</span> 的格点步，令 <span class="m">b=(1-\eta)/(1+\eta)</span>，取相对步 <span class="m">\mathcal T_{1/b}\mathcal T_1^{-1}</span>。原始短波时间的一步为 <span class="m">-\eta</span>。第二式的原始横向一步是 <span class="m">2c</span>。相应极限写为</p>
+    <div class="math">
+      D_\sigma G_n\cdot F_n=G_{n+1}F_{n-1}-G_{n-1}F_{n+1},\qquad
+      D_\zeta F_{n+1}\cdot F_n=G_{n+1}H_n-G_nH_{n+1}.
+    </div>
+    <p>选 <span class="m">z_{i^\ast}=\bar z_i,\ P_{i^\ast}=-\bar P_i</span> 及共轭振幅，得 <span class="m">F=\bar F,\ H=\bar G</span>。用 <span class="m">\sigma=-(t-y)/\epsilon^2,\ \zeta=-i\epsilon y/4</span>，取 <span class="m">f=F,\ g=i^n e^{2i\sigma}G</span>。这一乘子就是原稿把零波数除去的操作。短波的前后系数都成为 1，时间乘子产生中心项 <span class="m">-2gf</span>。长波的反对称乘积变成对称乘积，<span class="m">D_\zeta</span> 转成 <span class="m">D_t+D_y</span>。从而得到完整的 (32)。<a href="maccari_miwa_derivation_20261203.html#equation-32">已归一化的有限式与推导</a></p>
+    <p>取 <span class="m">R_1(z_i)=-i\lambda_i,\ P_i=4i(p_i+q_i)/\epsilon</span>。两个 Miwa 极限在第 <span class="m">i</span> 个平面因子上分别产生短波频率 <span class="m">q_i</span> 和横向频率 <span class="m">p_i+q_i</span>，合为 <span class="m">E_i^0\lambda_i^n e^{q_it+p_iy}</span>。反对称核心和两条边框的公式适用于任意 <span class="m">N</span>。<a href="maccari_miwa_derivation_20261203.html#tau-data">与原文条目的对应</a></p>
+  </details>
+
+  <details id="ds-proof">
+    <summary>附录 C · 任意 N 的矩阵怎样解同一套 DS 线性问题</summary>
+    <p>用附录 B 的极限矩阵，记 <span class="m">F=\operatorname{Pf}M,\ A=F_+F_-/F^2</span>。四个更新关系为</p>
+    <div class="math">
+      d_\sigma=d_+-d_-,\qquad
+      M_+-M=d_+\wedge d,\qquad
+      M_\sigma=d_+\wedge d_-,\qquad
+      M_\zeta=-\beta\wedge\gamma .
+    </div>
+    <p>第一组振幅沿 <span class="m">\sigma</span> 乘 <span class="m">e^{(r_i-r_i^{-1})\sigma}</span>，<span class="m">r_i=R_1(z_i)</span>，第二组沿 <span class="m">\zeta</span> 乘 <span class="m">e^{P_i\zeta}</span>。对任意与 <span class="m">n,\sigma,\zeta</span> 无关的试探列 <span class="m">b</span>，令 <span class="m">U^b=d^{\mathsf T}M^{-1}b,\ P_{ab}=a^{\mathsf T}M^{-1}b</span>。对 <span class="m">n,\sigma</span> 不变的边框列 <span class="m">a,b</span>，秩二逆矩阵公式和微分给出</p>
+    <div class="math">
+      \begin{aligned}
+      P_{ab,+}-P_{ab}&amp;=U^a_+U^b-U^a U^b_+,\\
+      (P_{ab})_\sigma&amp;=A(U^a_+U^b_--U^a_-U^b_+),\\
+      (U^b)_\sigma&amp;=A(U^b_+-U^b_-),\\
+      (U^b)_\zeta&amp;=U^\beta P_{\gamma b}-U^\gamma P_{\beta b},
+      &amp;(\log F)_\zeta&amp;=P_{\beta\gamma}.
+      \end{aligned}
+    </div>
+    <p>例如 <span class="m">F_\pm/F=1+d^{\mathsf T}M^{-1}d_\pm</span>，且 <span class="m">d_\pm^{\mathsf T}M^{-1}b=(F_\pm/F)U_\pm^b</span>。代入 <span class="m">\partial_\sigma(M^{-1})=-M^{-1}M_\sigma M^{-1}</span> 得到上述时间关系。</p>
+    <p>设 <span class="m">\Theta=i^n e^{2i\sigma}</span>，取 <span class="m">Q=\Theta U^\beta,\ R=(\epsilon/2)\bar\Theta U^\gamma</span>。设 <span class="m">K_a=P_{ab}-U^aU^b_{-}</span>，三个波函数为</p>
+    <div class="math">
+      \psi=\Theta U^b,\qquad
+      \phi=-\frac{i\epsilon}{4}K_\gamma,\qquad
+      \chi=\frac{i}{2}\Theta^2 K_\beta .
+    </div>
+    <p>由上式得 <span class="m">K_{a,+}-K_a=-U^a(U^b_+-U^b_-)</span>，以及</p>
+    <div class="math">
+      (K_a)_\sigma=-A U^a_-(U^b_+-U^b_-)-A_-U^a(U^b-U^b_{--}).
+    </div>
+    <p>代入 <span class="m">\Theta_+=i\Theta,\ \Theta_\sigma=2i\Theta,\ \zeta_Y=-i\epsilon/4</span>，空间三式与时间三式分别化为</p>
+    <div class="math">
+      \begin{aligned}
+      \psi_Y&amp;=Q\phi+\chi R,&amp;\phi_+-\phi&amp;=\tfrac12 R S,&amp;\chi_++\chi&amp;=\tfrac12 Q S,\\
+      i\psi_\sigma&amp;=A S-2\psi,&amp;i\phi_\sigma&amp;=\tfrac12(A R_- S-A_- R S_-),\\
+      i\chi_\sigma&amp;=\tfrac12(A Q_- S+A_- Q S_-)-4\chi,
+      \qquad &amp;S&amp;=\psi_++\psi_- .
+      \end{aligned}
+    </div>
+    <p>这些是 Tsuchida 式 (2.1)、(2.3) 在 <span class="m">c=2</span> 的形式。故同一个任意阶矩阵既给解，也给对应的 Lax 波函数。由边框公式 <span class="m">G/F=U^\beta</span>，这套解在物理归一化后得到原文的 <span class="m">f,g</span>。<a href="https://arxiv.org/pdf/2007.10382#page=5">原线性系统</a></p>
+  </details>
+
+  <details class="refs" id="other-literature">
+    <summary>相关文献与固定格距的对应范围</summary>
+    <ul>
+      <li><strong>连续 KP 源项与二元 Darboux。</strong> Chvartatskyi、Dimakis、Müller-Hoissen 的附录 A 从一个 KP 源系统得到连续二维 YO。式 (A.7) 取源权 <span class="m">-1</span>，令 <span class="m">T=-t'_2,\ Y=t'_1-t'_2,\ v=-U,\ u=\sqrt{2}Q</span>，得到连续 Maccari。有限格距的式 (32) 仍需另作推导。<a href="https://arxiv.org/pdf/1510.05166#page=30">附录 A</a></li>
+      <li><strong>受约束 Hirota–Miwa 与 Casorati 解。</strong> Willox–Hattori 的命题 3.4 给出全离散 YO，其公布的约化通向 <span class="m">1+1</span> 维 YO。Tian–Silem 的 Cauchy 矩阵方案也是一维半离散 YO。用于这里时还需保留独立的 <span class="m">Y</span> 及其方程。<a href="https://www.ms.u-tokyo.ac.jp/journal/pdf/jms220301.pdf#page=16">Willox–Hattori</a> · <a href="https://doi.org/10.1088/1402-4896/ad70fa">Tian–Silem</a></li>
+      <li><strong>其他二维 DS 离散。</strong> Tsuchida 第一篇的式 (3.10) 有左右不同的短波权重和自己的对角场 <span class="m">w_n</span>，提供同一连续模型的另一种离散。Tsuchida–Dimakis 从二维 Ablowitz–Ladik 格点得到 DS 的两空间方向离散。这里直接匹配式 (32) 的是 Tsuchida 第二篇的第一基本流。<a href="https://arxiv.org/pdf/1904.07924#page=14">Tsuchida 第一篇</a> · <a href="https://arxiv.org/abs/1103.4953">Tsuchida–Dimakis</a></li>
+      <li><strong>一维的代数构造。</strong> Tsuchida 的守恒律和广义 Toda 格点构造提供一维 YO 的可积性线索。对应到本题还需恢复独立的横向流。<a href="https://arxiv.org/abs/1804.10224">离散 YO</a> · <a href="https://arxiv.org/abs/1808.03261">广义 Toda 格点</a></li>
+    </ul>
+  </details>
+
+  <p class="refs">精确核验覆盖 <span class="m">N=1,2,3</span>。标量 Hirota–Miwa 与配对平方关系通过三组高斯有理数核验，两尺度的有理函数极限通过十八组 <span class="m">F,G,H</span> 比对。DS 线性六式、非线性相容条件及原文 τ 的一致性通过十八组核验。任意 <span class="m">N</span> 的结论来自上述矩阵恒等式。<a href="../Workspaces/maccari_miwa_20261203/alternate_parents/check_akp_bkp_parent.py">Hirota–Miwa 核验</a> · <a href="../Workspaces/maccari_miwa_20261203/alternate_parents/check_ds2_dressing.py">DS 核验</a></p>
+</main>
+<script src="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.js"></script>
+<script>
+  for (const el of document.querySelectorAll(".m, .math")) {
+    katex.render(el.textContent.trim(), el, {
+      displayMode: el.classList.contains("math"),
+      throwOnError: false
+    });
+  }
+  function openLinkedSection() {
+    const id = location.hash.slice(1);
+    const section = id && document.getElementById(id);
+    if (section instanceof HTMLDetailsElement) section.open = true;
+  }
+  openLinkedSection();
+  addEventListener("hashchange", openLinkedSection);
+</script>
+</body>
+</html>

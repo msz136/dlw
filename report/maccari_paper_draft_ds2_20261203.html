@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft II — Lax Compatibility and Bilinear Derivation from the Semi-Discrete DS II Flow</title>
+  <link rel="stylesheet" href="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.css">
+  <style>
+    body { margin: 0; background: #fbfaf7; color: #222; font: 18px/1.85 Georgia, "Times New Roman", serif; }
+    main { max-width: 960px; margin: auto; padding: 48px 36px 80px; }
+    .meta { font: 14px/1.6 system-ui, -apple-system, sans-serif; color: #667079; margin: 0 0 8px; }
+    h1 { font-size: 26px; line-height: 1.4; margin: 8px 0 26px; font-weight: 650; }
+    h2 { font-size: 20px; line-height: 1.45; margin: 34px 0 12px; font-weight: 650; }
+    p { margin: 14px 0; text-align: justify; }
+    .math { overflow-x: auto; padding: 8px 4px; margin: 10px 0; }
+    .katex { font-size: 1.05em; }
+    .math .katex-display { margin: .55em 0; }
+    .theorem, .proposition { margin: 24px 0; }
+    .theorem > p:not(.label):not(.qed),
+    .proposition > p:not(.label):not(.qed) { font-style: italic; }
+    .label { font-weight: 700; font-style: normal; margin-bottom: 4px; }
+    .proof { margin: 16px 0 24px; }
+    .proof .label { font-style: italic; font-weight: 600; }
+    .qed { text-align: right; margin-top: 6px; font-style: normal; }
+    .refs { border-top: 1px solid #d0d4d8; margin-top: 40px; padding-top: 16px; font-size: 15px; line-height: 1.7; }
+    .refs h2 { font-size: 17px; margin: 0 0 10px; }
+    .refs p { margin: 6px 0; text-align: left; }
+    a { color: #245b86; text-underline-offset: 3px; }
+    @media (max-width: 650px) {
+      main { padding: 24px 16px 56px; }
+      body { font-size: 16.5px; }
+      h1 { font-size: 22px; }
+      .math .katex { font-size: .93em; }
+      p { text-align: left; }
+    }
+    @media print {
+      body { background: white; }
+      main { padding: 0; max-width: none; }
+      .meta { display: none; }
+      .math { break-inside: avoid; }
+      h1, h2, .label { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <p class="meta">Draft II · Tsuchida semi-discrete DS II Lax route</p>
+  <h1>Lax-Pair Compatibility and Bilinear Derivation from the Semi-Discrete DS II Flow</h1>
+
+  <p>We derive the semi-discrete Maccari system and its bilinear equations [1, Eqs.&nbsp;(32), (42)] directly from Tsuchida’s first elementary semi-discrete Davey–Stewartson (DS) flow [2, Eqs.&nbsp;(2.1)–(2.4)]. This route bypasses discrete Hirota–Miwa and Miwa continuum limits altogether: the spatial discretization is already built into the <span class="m">(2+1)</span>-dimensional Lax pair, and only conjugation reduction, characteristic shearing, lattice scaling, and bilinearization are required.</p>
+
+  <h2>1. Lax compatibility and nonlinear reduction to Eq. (42)</h2>
+  <p>Denote lattice shifts at site <span class="m">n\in\mathbb Z</span> by <span class="m">f_\pm(n) := f(n\pm 1)</span>, write <span class="m">S := \psi_+ + \psi_-</span>, and consider Tsuchida’s overdetermined linear system [2, Eqs.&nbsp;(2.1), (2.3)] at parameter <span class="m">c=2</span> for the auxiliary wave functions <span class="m">(\psi,\phi,\chi)</span>:</p>
+  <div class="math">
+    \begin{aligned}
+      \psi_Y &= Q\phi + \chi R, &
+      \phi_+ - \phi &= \tfrac{1}{2} R S, &
+      \chi_+ + \chi &= \tfrac{1}{2} Q S,\\[2pt]
+      i\psi_\sigma &= A S - 2\psi, &
+      i\phi_\sigma &= \tfrac{1}{2}(A R_- S - A_- R S_-), &
+      i\chi_\sigma &= \tfrac{1}{2}(A Q_- S + A_- Q S_-) - 4\chi,
+    \end{aligned}\tag{1}
+  </div>
+  <p>where <span class="m">\sigma, Y</span> are continuous independent variables and <span class="m">Q, R, A</span> depend on <span class="m">(n,\sigma,Y)</span>. Eliminating <span class="m">\phi_\pm,\chi_\pm</span> via the spatial relations in (1), the mixed compatibility condition <span class="m">(\psi_Y)_\sigma = (\psi_\sigma)_Y</span> decomposes along the independent terms <span class="m">\phi, \chi, S</span> into the compatibility equations [2, Eq.&nbsp;(2.4)]</p>
+  <div class="math">
+    i Q_\sigma = A(Q_+ + Q_-) - 2Q,\qquad
+    i R_\sigma = -A(R_+ + R_-) + 2R,\qquad
+    (\log A)_Y = \tfrac{1}{2}\bigl(Q R_- + Q_- R - Q_+ R - Q R_+\bigr),\tag{2}
+  </div>
+  <p>under which the remaining compatibility identities <span class="m">(\phi_+ - \phi)_\sigma = (\phi_\sigma)_+ - \phi_\sigma</span> and <span class="m">(\chi_+ + \chi)_\sigma = (\chi_\sigma)_+ + \chi_\sigma</span> hold identically.</p>
+
+  <p>To reduce (2) to the semi-discrete Maccari system of Yu and Xu [1], fix a lattice spacing <span class="m">\epsilon&gt;0</span> and impose the characteristic coordinate shear, time scaling, and DS-II local conjugation constraint:</p>
+  <div class="math">
+    T = t-y,\qquad
+    Y = y,\qquad
+    \sigma = -\frac{T}{\epsilon^2},\qquad
+    Q_n = u_n,\qquad
+    R_n = \frac{\epsilon}{2}\bar u_n,\qquad
+    A_n = 1 + \frac{\epsilon^2}{2} v_n,\tag{3}
+  </div>
+  <p>with <span class="m">v_n</span> real. By the chain rule, <span class="m">\partial_t = \partial_T = -\epsilon^{-2}\partial_\sigma</span> and <span class="m">\partial_t + \partial_y = \partial_Y</span>. Under (3), the second equation of (2) is the complex conjugate of the first, while the first and third equations become</p>
+  <div class="math">
+    \begin{aligned}
+      &i u_{n,t} + \frac{u_{n+1} + u_{n-1} - 2u_n}{\epsilon^2} + \frac{u_{n+1}+u_{n-1}}{2}\,v_n = 0,\\
+      &v_{n,t} + v_{n,y} + \left(1 + \frac{\epsilon^2}{2}v_n\right)\frac{u_n(\bar u_{n+1}-\bar u_{n-1}) + \bar u_n(u_{n+1}-u_{n-1})}{2\epsilon} = 0,
+    \end{aligned}\tag{4}
+  </div>
+  <p>since <span class="m">(\log A_n)_Y = \frac{\epsilon^2}{2}(1+\frac{\epsilon^2}{2}v_n)^{-1} v_{n,Y} = -\frac{\epsilon}{4}(J_n - J_{n-1})</span> with <span class="m">J_n := u_{n+1}\bar u_n + u_n\bar u_{n+1}</span>. System (4) is exactly Yu–Xu [1, Eqs.&nbsp;(42a)–(42b)], and for smooth <span class="m">(u,v)</span> on <span class="m">x_n = n\epsilon</span> as <span class="m">\epsilon\to 0</span> it recovers the continuous Maccari system <span class="m">i u_t + u_{xx} + u v = 0</span>, <span class="m">v_t + v_y + (|u|^2)_x = 0</span>.</p>
+
+  <h2>2. Bilinearization to Eq. (32)</h2>
+  <p>On any region where <span class="m">A_n = 1 + \frac{\epsilon^2}{2}v_n &gt; 0</span>, introduce <span class="m">f_n &gt; 0</span> and <span class="m">g_n\in\mathbb C</span> via</p>
+  <div class="math">
+    u_n = \frac{g_n}{f_n},\qquad
+    A_n = \frac{f_{n+1} f_{n-1}}{f_n^2}
+    \;\Longleftrightarrow\;
+    v_n = \frac{2}{\epsilon^2}\left(\frac{f_{n+1}f_{n-1}}{f_n^2} - 1\right).\tag{5}
+  </div>
+  <p>Multiplying the first equation of (4) by <span class="m">f_n^2</span> yields directly the short-wave bilinear equation [1, Eq.&nbsp;(32a)]:</p>
+  <div class="math">
+    i D_t g_n\cdot f_n + \frac{g_{n+1}f_{n-1} + g_{n-1}f_{n+1} - 2g_n f_n}{\epsilon^2}
+    = \left[i D_t + \frac{4}{\epsilon^2}\sinh^2\!\left(\frac{D_n}{2}\right)\right] g_n\cdot f_n = 0.\tag{6a}
+  </div>
+  <p>For the second equation of (4), substituting <span class="m">\log A_n = \log(f_{n+1}/f_n) - \log(f_n/f_{n-1})</span> into <span class="m">(\log A_n)_Y = -\frac{\epsilon}{4}(J_n - J_{n-1})</span> implies that the discrete difference in <span class="m">n</span> vanishes:</p>
+  <div class="math">
+    \partial_Y\log\!\left(\frac{f_{n+1}}{f_n}\right) + \frac{\epsilon}{4} J_n = c_0(t,y)
+  </div>
+  <p>for some real, <span class="m">n</span>-independent function <span class="m">c_0(t,y)</span>. Choose a real function <span class="m">b(t,y)</span> solving <span class="m">(\partial_t+\partial_y)b = -c_0(t,y)</span> and perform the gauge transformation <span class="m">(f_n, g_n) \mapsto (e^{n b(t,y)}f_n,\, e^{n b(t,y)}g_n)</span>. Because common factors <span class="m">e^{nb}</span> cancel identically in <span class="m">u_n = g_n/f_n</span>, in <span class="m">A_n = f_{n+1}f_{n-1}/f_n^2</span>, and in the Hirota operator <span class="m">D_t</span> and lattice shifts of (6a), both (5) and (6a) remain invariant while <span class="m">c_0</span> is absorbed to zero. Multiplying the resulting relation by <span class="m">\frac{4}{\epsilon}f_{n+1}f_n</span> and using <span class="m">\partial_Y = \partial_t + \partial_y</span> yields [1, Eq.&nbsp;(32b)]:</p>
+  <div class="math">
+    \frac{4}{\epsilon}(D_t + D_y)f_{n+1}\cdot f_n + g_{n+1}\bar g_n + g_n\bar g_{n+1} = 0.\tag{6b}
+  </div>
+
+  <h2>3. Skew-symmetric dressing for the linear system and <span class="m">N</span>-soliton tau-functions</h2>
+  <p>The linear system (1) also admits a direct matrix dressing construction that yields both the Lax wave functions and the arbitrary-<span class="m">N</span> bilinear variables <span class="m">f_n, g_n</span> simultaneously.</p>
+
+  <div class="proposition">
+    <p class="label">Proposition 1 (Matrix dressing for (1)–(2) and (6)).</p>
+    <p>Partition <span class="m">2N</span> indices into <span class="m">I=\{1,\dots,N\}</span> and <span class="m">J=\{1^*,\dots,N^*\}</span>, and let <span class="m">M</span> be the <span class="m">4N\times 4N</span> invertible skew-symmetric matrix with ordered blocks <span class="m">(A_1,\dots,A_{2N}, C_1,\dots,C_{2N})</span> and nonzero upper-block entries</p>
+    <div class="math">
+      (A_i,A_j) = \frac{r_i - r_j}{r_i r_j - 1}\Phi_i\Phi_j,\qquad
+      (A_i,C_j) = \delta_{ij},\qquad
+      (C_i,C_j) = -\frac{\Psi_i\Psi_j}{P_i + P_j}\quad (i\in I,\ j\in J),\tag{7}
+    </div>
+    <p>where <span class="m">\Phi_i = \Phi_i^0\, r_i^n \exp\bigl[(r_i - r_i^{-1})\sigma\bigr]</span> and <span class="m">\Psi_i = \Psi_i^0 \exp(P_i\zeta)</span> with <span class="m">\sigma = -(t-y)/\epsilon^2</span> and <span class="m">\zeta = -i\epsilon y/4</span>. Define column vectors <span class="m">d = (\Phi_1,\dots,\Phi_{2N}, 0,\dots,0)^{\mathsf T}</span>, <span class="m">\beta</span> with entries <span class="m">-\Psi_i</span> in the <span class="m">C_I</span> components (zero elsewhere), and <span class="m">\gamma</span> with entries <span class="m">-\Psi_j</span> in the <span class="m">C_J</span> components (zero elsewhere). For any constant column <span class="m">b</span>, set</p>
+    <div class="math">
+      U^b := d^{\mathsf T} M^{-1} b,\qquad
+      P_{ab} := a^{\mathsf T} M^{-1} b,\qquad
+      K_a := P_{ab} - U^a U_-^b,\qquad
+      \Theta_n := i^n e^{2i\sigma}.\tag{8}
+    </div>
+    <p>Then the fields <span class="m">Q_n = \Theta_n U^\beta</span>, <span class="m">R_n = \frac{\epsilon}{2}\bar\Theta_n U^\gamma</span>, <span class="m">A_n = F_{n+1}F_{n-1}/F_n^2</span> (with <span class="m">F_n := \operatorname{Pf}(M)</span>) and the auxiliary wave functions</p>
+    <div class="math">
+      \psi_n = \Theta_n U^b,\qquad
+      \phi_n = -\frac{i\epsilon}{4} K_\gamma,\qquad
+      \chi_n = \frac{i}{2}\Theta_n^2 K_\beta\tag{9}
+    </div>
+    <p>satisfy all six linear equations in (1) and hence (2). Under the conjugation pairing <span class="m">r_i = -i\lambda_i</span>, <span class="m">r_{i^*} = \bar r_i</span>, <span class="m">P_i = \frac{4i}{\epsilon}w_i</span>, <span class="m">P_{i^*} = -\bar P_i</span>, and conjugate initial amplitudes, <span class="m">R_n = \frac{\epsilon}{2}\bar Q_n</span>, <span class="m">f_n := (-1)^N F_n</span> is real, and <span class="m">(f_n, g_n) = (f_n, f_n Q_n)</span> solves (6a)–(6b) with the Yu–Xu <span class="m">N</span>-soliton tau-functions [1, Eqs.&nbsp;(61)–(62), (A4)–(A6)].</p>
+  </div>
+
+  <div class="proof">
+    <p class="label">Proof.</p>
+    <p>Write <span class="m">v\wedge w := vw^{\mathsf T}-wv^{\mathsf T}</span>. Because <span class="m">\Phi_{i,+} - \Phi_i = (r_i-1)\Phi_i</span> and <span class="m">\Phi_{i,\sigma} = (r_i-r_i^{-1})\Phi_i = \Phi_{i,+} - \Phi_{i,-}</span>, the matrix <span class="m">M</span> obeys the rank-two update and differential laws</p>
+    <div class="math">
+      d_\sigma = d_+ - d_-,\qquad
+      M_+ - M = d_+\wedge d,\qquad
+      M_\sigma = d_+\wedge d_-,\qquad
+      M_\zeta = -\beta\wedge\gamma.
+    </div>
+    <p>Applying the rank-two inverse identity <span class="m">M_+^{-1} - M^{-1} = -(M_+^{-1}d_+)(d^{\mathsf T}M^{-1}) + (M_+^{-1}d)(d_+^{\mathsf T}M^{-1})</span> together with <span class="m">F_\pm/F = 1 + d^{\mathsf T}M^{-1}d_\pm</span> and <span class="m">\partial_\sigma(M^{-1}) = -M^{-1}M_\sigma M^{-1}</span> yields, for constant <span class="m">b</span> and <span class="m">a\in\{\beta,\gamma\}</span>:</p>
+    <div class="math">
+      P_{ab,+} - P_{ab} = U_+^a U^b - U^a U_+^b,\qquad
+      (P_{ab})_\sigma = A(U_+^a U_-^b - U_-^a U_+^b),\qquad
+      (U^b)_\sigma = A(U_+^b - U_-^b),\qquad
+      (U^b)_\zeta = U^\beta P_{\gamma b} - U^\gamma P_{\beta b},
+    </div>
+    <p>with <span class="m">(\log F)_\zeta = \frac{1}{2}\operatorname{tr}(M^{-1}M_\zeta) = P_{\beta\gamma}</span>. Using <span class="m">K_{a,+} - K_a = -U^a(U_+^b - U_-^b)</span> and <span class="m">(K_a)_\sigma = -A U_-^a(U_+^b - U_-^b) - A_- U^a(U^b - U_{--}^b)</span>, together with <span class="m">\Theta_{n+1} = i\Theta_n</span>, <span class="m">\Theta_\sigma = 2i\Theta</span>, and <span class="m">\partial_Y\zeta = -i\epsilon/4</span>, direct substitution verifies all six equations of (1). Under the stated conjugation pairing, swapping <span class="m">I\leftrightarrow J</span> conjugates <span class="m">M</span> while exchanging <span class="m">\beta\leftrightarrow\gamma</span>, giving <span class="m">U^\gamma = \overline{U^\beta}</span> and <span class="m">R_n = \frac{\epsilon}{2}\bar Q_n</span>. Finally, by the bordered Pfaffian identity <span class="m">U^\beta = d^{\mathsf T}M^{-1}\beta = \operatorname{Pf}(d,\beta,M)/\operatorname{Pf}(M)</span>, transferring <span class="m">\Psi_i(\zeta)</span> onto the <span class="m">A</span>-amplitudes and absorbing the carrier phase <span class="m">\Theta_n</span> into <span class="m">E_i = \Theta_n \Phi_i\Psi_i</span> (<span class="m">i\in I</span>) and <span class="m">\bar E_j</span> (<span class="m">j^*\in J</span>) aligns the sign <span class="m">(-1)^N</span> from forward <span class="m">C</span>-ordering, so <span class="m">f_n = (-1)^N F_n</span> and <span class="m">g_n = f_n Q_n = (-1)^N \Theta_n \operatorname{Pf}(d,\beta,M)</span> reproduce Yu–Xu [1, Eqs.&nbsp;(61)–(62), (A4)–(A6)].</p>
+    <p class="qed">&#9633;</p>
+  </div>
+
+  <section class="refs">
+    <h2>References</h2>
+    <p>[1] G.-F. Yu and Z.-W. Xu, Dynamics of a differential-difference integrable (2+1)-dimensional system, <i>Phys. Rev. E</i> <b>91</b>, 062902 (2015). <a href="https://doi.org/10.1103/PhysRevE.91.062902">DOI</a></p>
+    <p>[2] T. Tsuchida, Integrable semi-discretizations of the Davey–Stewartson system and a (2+1)-dimensional Yajima–Oikawa system. II, <a href="https://arxiv.org/abs/2007.10382">arXiv:2007.10382</a> (2020), Section 2, Eqs.&nbsp;(2.1)–(2.4), and Eq.&nbsp;(3.10).</p>
+  </section>
+</main>
+<script src="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.js"></script>
+<script>
+  document.querySelectorAll(".math, .m").forEach(el => {
+    katex.render(el.textContent.trim(), el, {
+      displayMode: el.classList.contains("math"),
+      throwOnError: true
+    });
+  });
+</script>
+</body>
+</html>

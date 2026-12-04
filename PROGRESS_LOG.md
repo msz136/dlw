@@ -1,8 +1,8 @@
 # 当前工作与交接
 
-## 本次工作：DLW §2.2同源构造与τ推导整理（2026-11-10，完成待审阅）
+## 本次工作：Yu–Xu Maccari 的标准 Miwa 推导（2026-12-04，有限系统与极限已核验）
 
-§2.2从Hirota–Miwa方程及Gram解同时取Miwa极限，沿用δ、ρ_i、1−n参数精简。按用户最新要求，HM Gram公式移至实际开始构造τ处，现为(15)；保留0/−h格点因子的重组移入Theorem2.1证明，现为(20)。现(9)为Miwa变量，(13)为方向通式，(14)为双线性格点系统，(16)为连续因子，(17)为条件，(18)为最终τ，(19)说明连续对应，(21)为相邻层关系。两个最终方程仍在证明中直接展示，QED同排。所有数学公式不变，全文引用同步；主式1–84、附式A1–A6，111显示式/90式号。HTML/TeX同步，PDF37页，页4–6核看通过；3条原图版本提示保留。图表/数值/2HS/独立Miwa试稿未改，未打开查看器、未提交推送。数值附录A尚未拆分，待讨论。下一步用户审阅。入口：`dlw-paper.html`；`pdf/dlw/main.pdf`；`Workspaces/paper_latex_20261027/section22_compact_20261110/move_tau_steps/README.md`。
+固定 n，在 B-Toda 时间和普通 KP Cauchy 源时间各作一次标准 Miwa 小步。同一 Pfaffian 的两条有限式直接极限到 Yu–Xu (32)，任意 N 的 τ 与原文相同。短波有限式由 Prokofev–Zabrodin (4.10)、(4.17) 改写，长波有限式由 Doliwa (4.35)、(4.39) 与相邻 m 层的源波函数对应得到。已查文献未确认整对有限式的同篇出处。新增连续 Gram 与半离散矩阵的逐块对照、带边框行列式及空间格距极限。对应原文的 18 组半离散、3 组连续精确核验通过。入稿可直接引用上述编号，双 Miwa 构造和 DS 相容性各有一版短稿。入口：report/maccari_standard_miwa_20261203.html#matrix-tau、report/maccari_paper_draft_bkp_20261203.html、report/maccari_paper_draft_ds2_20261203.html。
 
 ## 上一次工作：DLW写作与可积离散文献对照（2026-11-10，确认修改已完成）
 

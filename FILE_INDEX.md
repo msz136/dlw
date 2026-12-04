@@ -56,6 +56,12 @@
 
 | DLW 半离散构造 | Gram 解、双线性到非线性闭合及早期数值验证 | [入口](Workspaces/dlw_semidiscrete/REPORT.md)；[目录](Workspaces/dlw_semidiscrete) |
 
+| Yu–Xu Maccari 半离散的 Miwa 推导 | BKP 的两个 Miwa 极限、式 (32) 及同一 Pfaffian 的任意 N 孤子解 | [推导小节](report/maccari_miwa_derivation_20261203.html)；[目录](Workspaces/maccari_miwa_20261203) |
+
+| Yu–Xu Maccari 的共同母式与替代推导 | 硕论 KP 流与 DLW 的标量 Hirota–Miwa 母式、两尺度 B 型约化及 DS 相容性路线 | [方案对照](report/maccari_common_parent_options_20261203.html)；[目录](Workspaces/maccari_miwa_20261203/alternate_parents) |
+
+| Yu–Xu Maccari 的标准双 Miwa 极限 | 固定空间格点，以 B-Toda 和普通 KP 源时间的两个标准小步得到式 (32) 及其任意 N 解 | [推导与候选筛查](report/maccari_standard_miwa_20261203.html)；[目录](Workspaces/maccari_miwa_20261203/standard_miwa) |
+
 | 对数差商离散 | 替换离散算子的推导与孤子检验 | [入口](Workspaces/dlw_log_discretization/DERIVATION.md)；[目录](Workspaces/dlw_log_discretization) |
 
 | Lean 证明主链 | 离散恒等式、非线性化端点及证明契约 | [入口](Workspaces/lean_contracts/NEXT_TARGETS.md)；[目录](Workspaces/lean_contracts) |

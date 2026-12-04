@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft I — Bilinear and Pfaffian Derivation of the Semi-Discrete Maccari System</title>
+  <link rel="stylesheet" href="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.css">
+  <style>
+    body { margin: 0; background: #fbfaf7; color: #222; font: 18px/1.85 Georgia, "Times New Roman", serif; }
+    main { max-width: 960px; margin: auto; padding: 48px 36px 80px; }
+    .meta { font: 14px/1.6 system-ui, -apple-system, sans-serif; color: #667079; margin: 0 0 8px; }
+    h1 { font-size: 26px; line-height: 1.4; margin: 8px 0 26px; font-weight: 650; }
+    h2 { font-size: 20px; line-height: 1.45; margin: 34px 0 12px; font-weight: 650; }
+    p { margin: 14px 0; text-align: justify; }
+    .math { overflow-x: auto; padding: 8px 4px; margin: 10px 0; }
+    .katex { font-size: 1.05em; }
+    .math .katex-display { margin: .55em 0; }
+    .theorem, .proposition, .remark { margin: 24px 0; }
+    .theorem > p:not(.label):not(.qed),
+    .proposition > p:not(.label):not(.qed) { font-style: italic; }
+    .label { font-weight: 700; font-style: normal; margin-bottom: 4px; }
+    .proof { margin: 16px 0 24px; }
+    .proof .label { font-style: italic; font-weight: 600; }
+    .qed { text-align: right; margin-top: 6px; font-style: normal; }
+    .refs { border-top: 1px solid #d0d4d8; margin-top: 40px; padding-top: 16px; font-size: 15px; line-height: 1.7; }
+    .refs h2 { font-size: 17px; margin: 0 0 10px; }
+    .refs p { margin: 6px 0; text-align: left; }
+    a { color: #245b86; text-underline-offset: 3px; }
+    @media (max-width: 650px) {
+      main { padding: 24px 16px 56px; }
+      body { font-size: 16.5px; }
+      h1 { font-size: 22px; }
+      .math .katex { font-size: .93em; }
+      p { text-align: left; }
+    }
+    @media print {
+      body { background: white; }
+      main { padding: 0; max-width: none; }
+      .meta { display: none; }
+      .math { break-inside: avoid; }
+      h1, h2, .label { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <p class="meta">Draft I · Discrete BKP / Pfaffian route</p>
+  <h1>Bilinear and Pfaffian Derivation of the Semi-Discrete Maccari System</h1>
+
+  <p>We derive the bilinear form of the semi-discrete Maccari system of Yu and Xu [1, Eqs.&nbsp;(32a)–(32b)],</p>
+  <div class="math">
+    \begin{aligned}
+      &\left[i D_t + \frac{4}{\epsilon^2}\sinh^2\!\left(\frac{D_n}{2}\right)\right] g_n \cdot f_n = 0,\\
+      &\frac{4}{\epsilon}(D_t + D_y) f_{n+1}\cdot f_n + g_{n+1}\bar g_n + g_n\bar g_{n+1} = 0,
+    \end{aligned}\tag{1}
+  </div>
+  <p>where <span class="m">n\in\mathbb Z</span> is the discrete spatial site with fixed spacing <span class="m">\epsilon&gt;0</span>, <span class="m">D_t, D_y</span> are Hirota bilinear derivatives, and <span class="m">D_n</span> denotes the discrete bilinear difference operator (<span class="m">4\sinh^2(D_n/2)\,g_n\cdot f_n = g_{n+1}f_{n-1} + g_{n-1}f_{n+1} - 2g_n f_n</span>). Under <span class="m">u_n = g_n/f_n</span> and <span class="m">v_n = 2\bigl(f_{n+1}f_{n-1}/f_n^2 - 1\bigr)/\epsilon^2</span> (with <span class="m">f_n</span> real and nonzero), system (1) generates the differential-difference Maccari equations [1, Eq.&nbsp;(42)]. Rather than descending from a scalar Hirota–Miwa hierarchy and repeating its B-type pairing, we begin directly from the discrete BKP Pfaffian structure [2, 3].</p>
+
+  <h2>1. Two-scale discrete BKP Pfaffian and finite relations</h2>
+  <p>Fix <span class="m">N\ge 1</span> and partition <span class="m">2N</span> indices into <span class="m">I=\{1,\dots,N\}</span> and <span class="m">J=\{1^*,\dots,N^*\}</span>, ordered as <span class="m">1,\dots,N,1^*,\dots,N^*</span>. Consider the <span class="m">4N</span>-element skew-symmetric core <span class="m">\mathcal B_n = (A_1,\dots,A_{2N}, C_{2N},\dots,C_1)</span> whose nonvanishing entries are specified for distinct spectral parameters <span class="m">z_i, P_i</span> (with all denominators nonzero) by</p>
+  <div class="math">
+    (A_i, A_j) = \frac{z_i - z_j}{z_i + z_j}\Phi_i\Phi_j,\qquad
+    (A_i, C_j) = \delta_{ij},\qquad
+    (C_i, C_j) = -\frac{\Psi_i\Psi_j}{P_i + P_j}\quad (i\in I,\ j\in J),\tag{2}
+  </div>
+  <p>with <span class="m">(C_i,C_j)=0</span> when <span class="m">i,j</span> belong to the same group, and remaining entries determined by <span class="m">(X,Y)=-(Y,X)</span>. Reversing the <span class="m">C</span>-ordering ensures the background normalization <span class="m">\operatorname{Pf}(\mathcal B_n)=1 + O(\Phi^2\Psi^2)</span> for every <span class="m">N</span>. Adjoin three border elements <span class="m">d,\beta,\gamma</span> defined by <span class="m">(d,A_i)=\Phi_i</span> (<span class="m">i\in I\cup J</span>), <span class="m">(C_i,\beta)=\Psi_i</span> (<span class="m">i\in I</span>), and <span class="m">(C_j,\gamma)=\Psi_j</span> (<span class="m">j\in J</span>), with all other border pairings equal to zero, and set</p>
+  <div class="math">
+    F = \operatorname{Pf}(\mathcal B_n),\qquad
+    Q = \operatorname{Pf}(d,\beta,\mathcal B_n),\qquad
+    H = \operatorname{Pf}(d,\gamma,\mathcal B_n).\tag{3}
+  </div>
+  <p>Introduce commuting discrete BKP shifts <span class="m">T_a</span> on the <span class="m">A</span>-block via <span class="m">\Phi_i \mapsto R_a(z_i)\Phi_i</span> with <span class="m">R_a(z)=(1+az)/(1-az)</span> (holding <span class="m">\Psi_i</span> fixed), and shifts <span class="m">S_c</span> on the <span class="m">C</span>-block via <span class="m">\Psi_i \mapsto R_c(P_i)\Psi_i</span> (holding <span class="m">\Phi_i</span> fixed). Retaining one lattice step <span class="m">a=1</span> gives the discrete site dependence <span class="m">\Phi_i = \Phi_i^0 R_1(z_i)^n</span>.</p>
+
+  <div class="proposition">
+    <p class="label">Proposition 1 (Mixed discrete BKP identities).</p>
+    <p>For any shifts <span class="m">T_a, T_b</span> and <span class="m">S_c</span> avoiding spectral poles, the Pfaffians (3) satisfy the wave-function identity of [2, Eq.&nbsp;(4.10)] and the source shift identity</p>
+    <div class="math">
+      \begin{aligned}
+        F Q_{ab} - Q F_{ab} &= \frac{a+b}{a-b}\bigl(F_b Q_a - F_a Q_b\bigr),\\
+        (S_c F_{n+1}) F_n - F_{n+1}(S_c F_n) &= 2c\bigl(Q_{n+1}^{[c]} H_n^{[c]} - Q_n^{[c]} H_{n+1}^{[c]}\bigr),
+      \end{aligned}\tag{4}
+    </div>
+    <p>where subscripts <span class="m">a,b</span> denote shifts by <span class="m">T_a, T_b</span>, and the superscript <span class="m">[c]</span> replaces <span class="m">\Psi_i</span> by <span class="m">\Psi_i/(1-cP_i)</span> inside the borders <span class="m">\beta,\gamma</span>.</p>
+  </div>
+
+  <div class="proof">
+    <p class="label">Proof.</p>
+    <p>Under <span class="m">T_a</span>, direct algebra gives <span class="m">R_a(z_i)R_a(z_j)-1 = \frac{2a(z_i+z_j)}{(1-az_i)(1-az_j)}</span>, so the core <span class="m">\mathcal B_n</span> undergoes the rank-two update <span class="m">M_a - M = d_a \wedge d</span> with <span class="m">(d_a, A_i) = R_a(z_i)\Phi_i</span> and <span class="m">v\wedge w := vw^{\mathsf T}-wv^{\mathsf T}</span>. Setting <span class="m">\chi=(a+b)/(a-b)</span>, the double shift updates <span class="m">M</span> by <span class="m">\chi\, d_a\wedge d_b</span>. Writing the shifted Pfaffians via auxiliary borders <span class="m">d_a,d_b</span> with <span class="m">(d,d_a)=(d,d_b)=1</span> and <span class="m">(d_b,d_a)=\chi^{-1}</span>, the four-bordered Pfaffian Plücker identity on <span class="m">(d,d_b,d_a,\beta)</span> yields the first equation in (4) [2].</p>
+    <p>Similarly, on the <span class="m">C</span>-block, <span class="m">R_c(P_i)R_c(P_j)-1 = \frac{2c(P_i+P_j)}{(1-cP_i)(1-cP_j)}</span> yields the rank-two update <span class="m">-2c\,\beta_c\wedge\gamma_c</span>, with <span class="m">\beta_c,\gamma_c</span> obtained by replacing <span class="m">\Psi_i</span> with <span class="m">\Psi_i/(1-cP_i)</span>. Applying the same four-bordered Plücker identity to <span class="m">(d,d_1,\beta_c,\gamma_c)</span> (with <span class="m">(d,d_1)=1</span> and <span class="m">(\beta_c,\gamma_c)=(2c)^{-1}</span> matching <span class="m">S_c F</span>) yields the second relation in (4).</p>
+    <p class="qed">&#9633;</p>
+  </div>
+
+  <h2>2. Continuum limits, characteristic shear, and normalization</h2>
+  <p>We pass from the discrete BKP variables <span class="m">(n; a=1, b, c)</span> to the physical coordinates <span class="m">(n, t, y)</span> and field normalization <span class="m">(f_n, g_n)</span> in three steps.</p>
+  <p>First, take two continuum Miwa limits on (4). In the first equation, fix <span class="m">a=1</span> (the step <span class="m">n\mapsto n+1</span>), set <span class="m">b = (1-\eta)/(1+\eta)</span>, and rewrite <span class="m">T_b = T_{\text{rel}} T_1</span> via the relative shift <span class="m">T_{\text{rel}} := T_b T_1^{-1}</span> acting as <span class="m">\Phi_i \mapsto \frac{R_b(z_i)}{R_1(z_i)}\Phi_i</span>. Expanding <span class="m">R_b(z)/R_1(z) = 1 - \eta\bigl(R_1(z)-R_1(z)^{-1}\bigr) + O(\eta^2)</span> defines a continuous derivative <span class="m">\partial_\sigma</span> of step <span class="m">-\eta</span> as <span class="m">\eta\to 0</span>, under which <span class="m">T_{\text{rel}} = 1 - \eta\partial_\sigma + O(\eta^2)</span>. Substituting <span class="m">\chi = \eta^{-1}</span> and extracting the <span class="m">O(1)</span> term after shifting <span class="m">n\mapsto n-1</span> gives</p>
+  <div class="math">
+    D_\sigma Q_n\cdot F_n = Q_{n+1}F_{n-1} - Q_{n-1}F_{n+1}.\tag{5}
+  </div>
+  <p>In the second equation of (4), expand <span class="m">R_c(P_i) = 1 + 2c P_i + O(c^2)</span> as <span class="m">c\to 0</span>; this defines a second continuous derivative <span class="m">\partial_\zeta</span> of step <span class="m">2c</span>, with <span class="m">Q^{[c]}\to Q</span> and <span class="m">H^{[c]}\to H</span>. Dividing by <span class="m">2c</span> and taking <span class="m">c\to 0</span> yields</p>
+  <div class="math">
+    D_\zeta F_{n+1}\cdot F_n = Q_{n+1} H_n - Q_n H_{n+1}.\tag{6}
+  </div>
+  <p>Second, align the continuous coordinates with the Maccari shear variables and normalize the zero-wavenumber carrier wave by setting</p>
+  <div class="math">
+    \sigma = -\frac{t-y}{\epsilon^2},\qquad
+    \zeta = -\frac{i\epsilon y}{4},\qquad
+    f_n = F_n,\qquad
+    g_n = i^n e^{2i\sigma} Q_n,\qquad
+    h_n = (-i)^n e^{-2i\sigma} H_n.\tag{7}
+  </div>
+  <p>By the chain rule, <span class="m">\partial_t = -\epsilon^{-2}\partial_\sigma</span> and <span class="m">\partial_t + \partial_y = -\frac{i\epsilon}{4}\partial_\zeta</span>, i.e., <span class="m">\frac{4}{\epsilon}(D_t+D_y) = -i D_\zeta</span>. Using <span class="m">D_\sigma(e^{2i\sigma}Q_n\cdot F_n) = e^{2i\sigma}(2i Q_n F_n + D_\sigma Q_n\cdot F_n)</span> and <span class="m">g_{n\pm 1} = \pm i\cdot i^n e^{2i\sigma} Q_{n\pm 1}</span>, equation (5) becomes</p>
+  <div class="math">
+    i D_t g_n\cdot f_n + \frac{g_{n+1}f_{n-1}+g_{n-1}f_{n+1}-2g_n f_n}{\epsilon^2}
+    = \frac{i\cdot i^n e^{2i\sigma}}{\epsilon^2}\Bigl[-D_\sigma Q_n\cdot F_n + Q_{n+1}F_{n-1}-Q_{n-1}F_{n+1}\Bigr] = 0,
+  </div>
+  <p>which is the first equation in (1). Likewise, since <span class="m">g_{n+1}h_n + g_n h_{n+1} = i(Q_{n+1}H_n - Q_n H_{n+1})</span>, equation (6) transforms into</p>
+  <div class="math">
+    \frac{4}{\epsilon}(D_t + D_y)f_{n+1}\cdot f_n + g_{n+1}h_n + g_n h_{n+1}
+    = -i\Bigl[D_\zeta F_{n+1}\cdot F_n - (Q_{n+1}H_n - Q_n H_{n+1})\Bigr] = 0.
+  </div>
+  <p>Third, impose the local conjugation reduction</p>
+  <div class="math">
+    z_{i^*} = \bar z_i,\qquad
+    P_{i^*} = -\bar P_i,\qquad
+    \Phi_{i^*}^0 = \bar\Phi_i^0,\qquad
+    \Psi_{i^*}^0 = \bar\Psi_i^0\qquad (i\in I).\tag{8}
+  </div>
+  <p>For real <span class="m">t,y,\epsilon</span>, complex conjugation swaps <span class="m">I\leftrightarrow J</span> and <span class="m">\beta\leftrightarrow\gamma</span> while leaving the permutation sign of <span class="m">\mathcal B_n</span> invariant, so <span class="m">F_n = \bar F_n</span> and <span class="m">H_n = \bar Q_n</span>. Consequently <span class="m">f_n</span> is real and <span class="m">h_n = \bar g_n</span>, completing the derivation of (1).</p>
+
+  <h2>3. Arbitrary-<span class="m">N</span> soliton solutions and non-singularity</h2>
+  <p>Integrating the linear flows <span class="m">\partial_\sigma</span> and <span class="m">\partial_\zeta</span> on the amplitudes yields <span class="m">\Phi_i = \Phi_i^0 R_1(z_i)^n \exp\bigl[(R_1(z_i)-R_1(z_i)^{-1})\sigma\bigr]</span> and <span class="m">\Psi_i = \Psi_i^0 \exp(P_i\zeta)</span>. Parameterize the spectral data for <span class="m">i\in I</span> via</p>
+  <div class="math">
+    \lambda_i := i R_1(z_i),\qquad
+    w_i := p_i + q_i = \frac{\epsilon}{4i} P_i,\qquad
+    q_i := \frac{i}{\epsilon^2}\bigl(\lambda_i + \lambda_i^{-1} - 2\bigr),\tag{9}
+  </div>
+  <p>and extend to <span class="m">i^*\in J</span> by <span class="m">\lambda_{i^*} = \bar\lambda_i</span>, <span class="m">w_{i^*} = \bar w_i</span> (consistent with (8), since <span class="m">R_1(z_{i^*}) = +i\bar\lambda_i</span>). Rescaling the core rows/columns <span class="m">A_i, C_i</span> by <span class="m">\mu_i, \mu_i^{-1}</span> with <span class="m">\mu_i = i^n e^{2i\sigma}\Psi_i</span> (<span class="m">i\in I</span>) and <span class="m">\mu_{j^*} = (-i)^n e^{-2i\sigma}\Psi_{j^*}</span> (<span class="m">j^*\in J</span>), and scaling <span class="m">\beta,\gamma</span> by <span class="m">i^n e^{2i\sigma}, (-i)^n e^{-2i\sigma}</span> respectively, absorbs the gauge (7) into the plane-wave factors <span class="m">E_i = \mu_i\Phi_i</span>:</p>
+  <div class="math">
+    E_i = E_i^0\,\lambda_i^n e^{q_i t + p_i y},\qquad E_{i^*} = \bar E_i,\qquad (E_i^0 := \Phi_i^0\Psi_i^0,\quad i\in I).\tag{10}
+  </div>
+
+  <div class="theorem">
+    <p class="label">Theorem 1 (Arbitrary-<span class="m">N</span> Pfaffian solution).</p>
+    <p>Let <span class="m">N\ge 1</span> and <span class="m">\epsilon&gt;0</span>. For any spectral parameters <span class="m">(\lambda_i, p_i, E_i^0)_{i=1}^N</span> avoiding zero denominators (<span class="m">1+\lambda_i\lambda_j\ne 0</span>, <span class="m">\lambda_i\bar\lambda_j\ne 1</span>, <span class="m">w_i+\bar w_j\ne 0</span>), the functions <span class="m">f_n = \operatorname{Pf}(\mathcal B_n^{\mathrm{phys}})</span> and <span class="m">g_n = \operatorname{Pf}(d,\beta,\mathcal B_n^{\mathrm{phys}})</span> solve (1), where the normalized core <span class="m">\mathcal B_n^{\mathrm{phys}} = (A_1,\dots,A_{2N},C_{2N},\dots,C_1)</span> has entries</p>
+    <div class="math">
+      (A_i,A_j) = i\frac{\lambda_i-\lambda_j}{1+\lambda_i\lambda_j}E_i E_j,\qquad
+      (A_i,A_{j^*}) = -i\frac{\lambda_i+\bar\lambda_j}{\lambda_i\bar\lambda_j - 1}E_i\bar E_j,\qquad
+      (C_i,C_{j^*}) = \frac{i\epsilon}{4(w_i+\bar w_j)},\tag{11}
+    </div>
+    <p>with <span class="m">(A_{i^*},A_{j^*})=\overline{(A_i,A_j)}</span>, <span class="m">(A_i,C_j)=\delta_{ij}</span>, <span class="m">(d,A_i)=E_i</span> (<span class="m">i\in I\cup J</span>), and <span class="m">(C_i,\beta)=1</span> (<span class="m">i\in I</span>). Equivalently, expanding the Pfaffians recovers the Yu–Xu exponential sums [1, Eqs.&nbsp;(61)–(62)]</p>
+    <div class="math">
+      f_n = \sum_{\substack{S\subset I\cup J\\ |S\cap I|=|S\cap J|}} \prod_{\ell\in S} E_\ell \prod_{\substack{\ell&lt;m\\ \ell,m\in S}} b_{\ell m},\qquad
+      g_n = \sum_{\substack{S\subset I\cup J\\ |S\cap I|-|S\cap J|=1}} \prod_{\ell\in S} E_\ell \prod_{\substack{\ell&lt;m\\ \ell,m\in S}} b_{\ell m},\tag{12}
+    </div>
+    <p>with <span class="m">b_{ij} = -\frac{4(\lambda_i-\lambda_j)(w_i-w_j)}{\epsilon(1+\lambda_i\lambda_j)}</span>, <span class="m">b_{i^* j^*} = \overline{b_{ij}}</span>, and <span class="m">b_{i j^*} = -\frac{\epsilon(\lambda_i+\bar\lambda_j)}{4(\lambda_i\bar\lambda_j-1)(w_i+\bar w_j)}</span> (and at <span class="m">\epsilon=1</span>, (11) reproduces [1, Eqs.&nbsp;(A4)–(A6)]).</p>
+  </div>
+
+  <div class="proof">
+    <p class="label">Proof.</p>
+    <p>Using <span class="m">z_i = (r_i-1)/(r_i+1)</span> with <span class="m">r_i = R_1(z_i) = -i\lambda_i</span> (<span class="m">i\in I</span>) and <span class="m">r_{j^*} = +i\bar\lambda_j</span> (<span class="m">j^*\in J</span>) gives <span class="m">(z_i-z_j)/(z_i+z_j) = (r_i-r_j)/(r_i r_j - 1)</span>, while <span class="m">P_i = 4iw_i/\epsilon</span> and <span class="m">P_{j^*} = 4i\bar w_j/\epsilon</span> give <span class="m">-(P_i+P_{j^*})^{-1} = i\epsilon/[4(w_i+\bar w_j)]</span>. Since <span class="m">\mu_i\mu_j</span> preserves all <span class="m">(A,C)=\delta</span> pairings and cancels in <span class="m">f_n, g_n</span>, the normalized Pfaffians solve (1). Expanding <span class="m">\operatorname{Pf}(\mathcal B_n^{\mathrm{phys}})</span> and <span class="m">\operatorname{Pf}(d,\beta,\mathcal B_n^{\mathrm{phys}})</span> by index subsets <span class="m">S\subset I\cup J</span> selects balanced subsets <span class="m">|S\cap I|=|S\cap J|</span> for <span class="m">f_n</span> (since <span class="m">(C_i,C_j)</span> pairs only <span class="m">I</span> with <span class="m">J</span>) and <span class="m">|S\cap I|-|S\cap J|=1</span> for <span class="m">g_n</span> (since <span class="m">\beta</span> contracts with a single <span class="m">C_i</span>, <span class="m">i\in I</span>). Evaluating each subset Pfaffian via the Cauchy determinant <span class="m">\det\bigl[(w_a+\bar w_b)^{-1}\bigr]</span> yields the pairwise coefficients <span class="m">b_{\ell m}</span> in (12).</p>
+    <p class="qed">&#9633;</p>
+  </div>
+
+  <div class="remark">
+    <p class="label">Proposition 2 (Global positivity class).</p>
+    <p>Choose distinct <span class="m">s_1,\dots,s_N</span> with <span class="m">\Re s_i&gt;0</span>, distinct <span class="m">w_1,\dots,w_N</span> with <span class="m">\Re w_i&lt;0</span>, and set <span class="m">\lambda_i = (1+\theta s_i)/(1-\theta s_i)</span> for sufficiently small <span class="m">\theta&gt;0</span>. Then <span class="m">f_n(y,t) &gt; 0</span> for all <span class="m">n\in\mathbb Z</span> and <span class="m">(y,t)\in\mathbb R^2</span>.</p>
+  </div>
+
+  <div class="proof">
+    <p class="label">Proof.</p>
+    <p>With <span class="m">B_{ij} := -\epsilon/[4(w_i+\bar w_j)]</span> and <span class="m">K_{ij} := E_i\bar E_j (\lambda_i+\bar\lambda_j)/(\lambda_i\bar\lambda_j - 1)</span>, standard Cauchy integral representations yield <span class="m">B &gt; 0</span> (since <span class="m">\Re w_i&lt;0</span>) and, via <span class="m">\lambda_i\bar\lambda_j - 1 = 2\theta(s_i+\bar s_j)/[(1-\theta s_i)(1-\theta\bar s_j)]</span>, <span class="m">K = \theta^{-1} D(H - \theta^2 Z H Z^\dagger)D^\dagger \ge 0</span> for small <span class="m">\theta&gt;0</span> where <span class="m">H_{ij}=(s_i+\bar s_j)^{-1}&gt;0</span>, <span class="m">Z=\operatorname{diag}(s_i)</span>, and <span class="m">D</span> is invertible diagonal. Taking the Schur complement of the <span class="m">(C,C)</span> block in <span class="m">\mathcal B_n^{\mathrm{phys}}</span> reduces non-singularity to that of <span class="m">\bigl(\begin{smallmatrix} U &amp; -iG \\ iG^{\mathsf T} &amp; \bar U \end{smallmatrix}\bigr)</span> with <span class="m">U^{\mathsf T}=-U</span> and <span class="m">G := K + (B^{\mathsf T})^{-1} &gt; 0</span>. A congruence <span class="m">G\mapsto I</span> turns the nullspace condition into <span class="m">(I + \tilde U^\dagger \tilde U)x = 0</span>, which admits only <span class="m">x=0</span>. Hence <span class="m">f_n\ne 0</span>; continuously scaling amplitudes <span class="m">E_i^0\mapsto \tau E_i^0</span> for <span class="m">\tau\in[0,1]</span> keeps <span class="m">f_n&gt;0</span> from <span class="m">\left.f_n\right|_{\tau=0}=1</span>.</p>
+    <p class="qed">&#9633;</p>
+  </div>
+
+  <section class="refs">
+    <h2>References</h2>
+    <p>[1] G.-F. Yu and Z.-W. Xu, Dynamics of a differential-difference integrable (2+1)-dimensional system, <i>Phys. Rev. E</i> <b>91</b>, 062902 (2015). <a href="https://doi.org/10.1103/PhysRevE.91.062902">DOI</a></p>
+    <p>[2] W. Fu and F. W. Nijhoff, Direct linearising transform for three-dimensional discrete integrable systems: the lattice AKP, BKP and CKP equations, <i>Proc. R. Soc. A</i> <b>473</b>, 20160915 (2017). <a href="https://arxiv.org/abs/1612.04711">arXiv:1612.04711</a></p>
+    <p>[3] A. Doliwa, Desargues maps and the Hirota–Miwa equation, <i>Proc. R. Soc. A</i> <b>466</b>, 1177–1200 (2010); and discrete B-type reductions in <i>J. Phys. A</i> / <a href="https://arxiv.org/abs/1307.8294">arXiv:1307.8294</a>.</p>
+    <p>[4] J. Chen, Y. Chen, B.-F. Feng, K. Maruno, and Y. Ohta, An integrable semi-discretization of the coupled Yajima–Oikawa system, <i>J. Phys. A: Math. Theor.</i> <b>49</b>, 165201 (2016). <a href="https://arxiv.org/abs/1509.06996">arXiv:1509.06996</a></p>
+  </section>
+</main>
+<script src="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.js"></script>
+<script>
+  document.querySelectorAll(".math, .m").forEach(el => {
+    katex.render(el.textContent.trim(), el, {
+      displayMode: el.classList.contains("math"),
+      throwOnError: true
+    });
+  });
+</script>
+</body>
+</html>

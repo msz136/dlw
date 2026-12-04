@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用两个标准 Miwa 小步得到半离散 Maccari</title>
+  <link rel="stylesheet" href="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.css">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #faf9f5; color: #222a2c; font: 17px/1.8 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; }
+    main { max-width: 880px; margin: auto; padding: 3rem 2rem 4rem; }
+    h1, h2, h3, summary { line-height: 1.45; font-weight: 650; }
+    h1 { margin: 0 0 1.05rem; font-size: clamp(1.65rem, 4vw, 2.2rem); }
+    h2 { margin: 2rem 0 .55rem; font-size: 1.28rem; }
+    h3 { margin: 1.25rem 0 .45rem; font-size: 1.07rem; }
+    p { margin: .72rem 0; }
+    a { color: #21536e; text-underline-offset: .17em; }
+    .lead { font-size: 1.06em; }
+    .math { overflow-x: auto; padding: .1rem .15rem; }
+    .katex-display { margin: .65rem 0; }
+    .math .katex-display > .katex { display: inline-block; min-width: max-content; }
+    table { width: 100%; border-collapse: collapse; line-height: 1.6; }
+    th, td { border-bottom: 1px solid #d5d9d7; text-align: left; padding: .55rem .65rem; vertical-align: top; }
+    th { border-top: 1px solid #acbbb7; background: #eff2ee; }
+    td:first-child { width: 29%; }
+    details { margin-top: 1.55rem; border-top: 1px solid #ccd3d0; padding-top: .7rem; }
+    summary { color: #21536e; cursor: pointer; }
+    @media (max-width: 650px) {
+      main { padding: 1.55rem 1rem 3rem; }
+      .math .katex { font-size: .94em; }
+      th, td { padding: .45rem; }
+    }
+    @media print {
+      body { background: white; }
+      main { max-width: none; padding: 0; }
+      .math { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>用两个标准 Miwa 小步得到半离散 Maccari</h1>
+  <p class="lead">保留空间格点。在 B-Toda 的时间分量和普通 KP 的源分量各取一次标准 Miwa 小步，同一个 Pfaffian 的两条有限关系直接给出 Yu–Xu 式 (32a,b)。B-Toda 的时间方向已有明确的文献出处。横向方向采用普通 Cauchy 核的移位，把它接到同一个 Pfaffian 上是这里的构造。<a href="https://arxiv.org/pdf/2303.17467#page=11">Prokofev–Zabrodin，式 (4.15)–(4.19)</a></p>
+
+  <h2 id="rule">1. 固定的取极限规则</h2>
+  <p>对两个独立的时间分量，用同一个 Miwa 向量。保留格点 <span class="m">n</span> 及其空间乘子 <span class="m">r</span>，只令两个小步趋零。</p>
+  <div class="math">
+    [h]=\left(h,\frac{h^2}{2},\frac{h^3}{3},\ldots\right),\qquad
+    \frac{T_{[h]}-1}{h}\longrightarrow\partial_{t_1}.
+  </div>
+  <p>先检验短波的一阶色散，再检验长波是否给出相邻格点上的源项，最后检查两式的 <span class="m">\tau</span> 是否属于同一族。每一步均在固定格距 <span class="m">\epsilon&gt;0</span> 下进行。</p>
+  <table>
+    <thead><tr><th scope="col">候选</th><th scope="col">按同一规则得到的结果</th></tr></thead>
+    <tbody>
+      <tr><td>标量单分量 BKP</td><td>在同一个奇时间分量做两个普通一阶展开，两步都给出 <span class="m">\partial_{t_1}</span>。保留的 Cayley 空间乘子与所需色散还存在极点差异。<a href="#obstruction">色散检验</a></td></tr>
+      <tr><td>Prokofev–Zabrodin 的 B-Toda</td><td>式 (4.17) 用式 (4.10) 的 τ 比改写，已在有限步给出式 (A) 的短波关系。式 (32b) 需要独立横向源方向。<a href="https://arxiv.org/pdf/2303.17467#page=11">有限式与线性问题</a></td></tr>
+      <tr><td>普通双分量 BKP</td><td>两个分量已有独立的标准 Miwa 方向。最直接的混合 Fay 展开联结 <span class="m">F</span> 的两条导数关系，仍需另给出到相邻格点短波乘积的约化。<a href="#obstruction">混合 Fay 检验</a> · <a href="https://arxiv.org/pdf/1602.07164#page=17">Gao–Li–He，式 (107)</a></td></tr>
+      <tr><td>Willox–Hattori 的全离散 YO</td><td>给出受约束 Hirota–Miwa 系统和 Casorati 解，其 YO 约化只有一个空间和一个时间方向。<a href="https://www.ms.u-tokyo.ac.jp/journal/pdf/jms220301.pdf#page=16">命题 3.4</a></td></tr>
+      <tr><td>同一 Pfaffian 内的 B-Toda 步与 KP 源步</td><td>两个普通一阶 Miwa 极限给出完整的式 (32)，同一个矩阵给出任意 <span class="m">N</span>。源步是下面明确给出的构造。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="start">2. 可以直接起笔的两条有限式</h2>
+  <p>设 <span class="m">F,G,H</span> 是同一个核心 Pfaffian 及其两个带边框的 Pfaffian。下标 <span class="m">+,-</span> 表示空间格点前后移动一格。帽号为 B-Toda 步 <span class="m">[h]</span>，勾号为源分量的 KP 步 <span class="m">[k]</span>。两个步作用于同一个矩阵，给出</p>
+  <div class="math">
+    \begin{aligned}
+    \frac{\widehat G F-G\widehat F}{h}
+    &amp;=\widehat G_+F_--G_-\widehat F_+,\\[4pt]
+    \frac{\check F_+ F-F_+\check F}{k}
+    &amp;=\check G_+H-\check G H_+ .
+    \end{aligned}\tag{A}
+  </div>
+  <p>第一条是 B-Toda 有限波函数式 (4.17) 的双线性改写，同样适用于 <span class="m">H</span>。第二条由 Doliwa 的向量 Moutard 势差和 τ 变换组合得到，具体代入写在附录。<a href="#matrix">两条有限式与原文的对应</a></p>
+  <p>短波分量原有相位 <span class="m">\sum_j T_j(r^j-r^{-j})</span>，源分量的行、列相位分别使用 <span class="m">P^j</span> 和 <span class="m">(-1)^{j+1}P^j</span>。因此代入同一个 Miwa 向量即得到下列乘子。</p>
+  <div class="math">
+    \text{B-Toda 步}\quad
+    \frac{1-h/r}{1-hr},
+    \qquad
+    \text{KP 源步}\quad
+    \frac{1}{1-kP_i},\quad 1+kP_j .
+  </div>
+  <p>源步的两个乘子正是普通 Hirota–Miwa 的 Cauchy 矩阵行、列乘子，其积为 <span class="m">(1+kP_j)/(1-kP_i)</span>，与 DLW 稿所用的移位相同。将它们放在 Pfaffian 的源块上，源步就是一次二维向量 Moutard 更新。式 (A) 中直接使用移位后的 <span class="m">\check G</span>。<a href="dlw_miwa_subsection_20261110.html">DLW 的 Cauchy 移位</a> · <a href="https://arxiv.org/pdf/nlin/0601057#page=17">Doliwa，§4.4</a></p>
+
+  <h2 id="limit">3. 两步直接到原文 (32)</h2>
+  <p>把 <span class="m">h,k</span> 分别累积成 <span class="m">\sigma,\zeta</span>。在式 (A) 取一阶，差商直接给出</p>
+  <div class="math">
+    \begin{aligned}
+    D_\sigma G_n\cdot F_n&amp;=G_{n+1}F_{n-1}-G_{n-1}F_{n+1},\\
+    D_\zeta F_{n+1}\cdot F_n&amp;=G_{n+1}H_n-G_nH_{n+1}.
+    \end{aligned}
+  </div>
+  <p>取局域共轭 <span class="m">H=\bar G</span>。用 <span class="m">x_n=n\epsilon,\ \sigma=-(t-y)/\epsilon^2,\ \zeta=-i\epsilon y/4</span>。令 <span class="m">f=F</span>，把短波以零波数模式 <span class="m">(-i)^ne^{-2i\sigma}</span> 归一化，即 <span class="m">g=i^ne^{2i\sigma}G</span>。得到</p>
+  <div class="math">
+    \begin{aligned}
+    i D_tg_n\cdot f_n+
+    \frac{g_{n+1}f_{n-1}+g_{n-1}f_{n+1}-2g_nf_n}{\epsilon^2}&amp;=0,\\
+    \frac{4}{\epsilon}(D_t+D_y)f_{n+1}\cdot f_n+
+    g_{n+1}\bar g_n+g_n\bar g_{n+1}&amp;=0 .
+    \end{aligned}\tag{32}
+  </div>
+  <p>物理场由 <span class="m">u_n=g_n/f_n</span>、<span class="m">v_n=2(f_{n+1}f_{n-1}/f_n^2-1)/\epsilon^2</span> 给出。采取 <span class="m">N</span> 对共轭谱值时，两个谱乘子的极限分别生成 <span class="m">r-r^{-1}</span> 和 <span class="m">P</span>。归一化后 <span class="m">\lambda=i r</span>，相位为 <span class="m">\lambda^ne^{qt+py}</span>，其中 <span class="m">q=i(\lambda+\lambda^{-1}-2)/\epsilon^2</span>、<span class="m">p+q=-i\epsilon P/4</span>。核心和边框因此与 Yu–Xu 的任意 <span class="m">N</span> 孤子相同。公式要求所示谱分母非零，物理场取在 <span class="m">f_n\ne0</span> 处。<a href="https://doi.org/10.1103/PhysRevE.91.062902">Yu–Xu，式 (32)、(61)–(62)</a> · <a href="#matrix-tau">连续与半离散的矩阵 τ</a> · <a href="maccari_miwa_derivation_20261203.html#tau-data">正 τ 谱条件</a></p>
+
+  <p>取 <span class="m">N=1,2,3</span>、两组非零步长和三个格点做了 18 组高斯有理数核验。两种矩阵移位、式 (A) 和去掉高斯真空因子后的 B-Toda 原式 (4.15) 均成立，基点的 τ 与 Yu–Xu 的条目一致。任意阶数的结论由下列 Pfaffian 恒等式给出。<a href="../Workspaces/maccari_miwa_20261203/standard_miwa/check_standard_miwa.py">精确核验脚本</a></p>
+
+  <details id="matrix-tau">
+    <summary>任意 N · 连续与半离散的行列式和矩阵元素</summary>
+    <p>用 <span class="m">E=(E_1,\ldots,E_N)^{\mathsf T}</span> 表示平面因子的列向量，<span class="m">\mathbf 1</span> 是全 1 列，所有方块均为 <span class="m">N\times N</span>，<span class="m">I</span> 为单位阵。固定 <span class="m">\kappa_i,p_i,\eta_i^0</span>，两边的因子是</p>
+    <div class="math">
+      \begin{aligned}
+      E_i^0&amp;=e^{\kappa_i x+p_i y+i\kappa_i^2t+\eta_i^0},
+      &amp; w_i^0&amp;=p_i+i\kappa_i^2,\\
+      E_i^\epsilon&amp;=\lambda_i^n e^{p_i y+q_i^\epsilon t+\eta_i^0},
+      &amp; w_i^\epsilon&amp;=p_i+q_i^\epsilon,\\
+      \lambda_i&amp;=e^{\epsilon\kappa_i},
+      &amp; q_i^\epsilon&amp;=\frac{i}{\epsilon^2}(\lambda_i+\lambda_i^{-1}-2).
+      \end{aligned}
+    </div>
+    <h3>连续的 Gram 行列式</h3>
+    <div class="math">
+      (A_0)_{ij}=\frac{E_i^0\bar E_j^0}{\kappa_i+\bar\kappa_j},
+      \qquad
+      (B_0)_{ij}=-\frac{1}{2(\bar w_i^0+w_j^0)} .
+    </div>
+    <div class="math">
+      f=\det\begin{pmatrix}A_0&amp;I\\-I&amp;B_0\end{pmatrix},
+      \qquad
+      g=\det\begin{pmatrix}
+        A_0&amp;I&amp;E^0\\
+        -I&amp;B_0&amp;0\\
+        0&amp;-\mathbf1^{\mathsf T}&amp;0
+      \end{pmatrix}.
+    </div>
+    <p>也可将分母写为 <span class="m">\det(I+A_0B_0)</span>。以上是 Yu–Xu 连续亮孤子的 Gram 表示。</p>
+    <h3>半离散的核心矩阵与加边框行列式</h3>
+    <div class="math">
+      \begin{aligned}
+      (A_\epsilon)_{ij}&amp;=\frac{\epsilon}{2}\,
+        \frac{\lambda_i+\bar\lambda_j}{\lambda_i\bar\lambda_j-1}\,
+        E_i^\epsilon\bar E_j^\epsilon,\\
+      (B_\epsilon)_{ij}&amp;=-\frac{1}{2(\bar w_i^\epsilon+w_j^\epsilon)},\\
+      (L_\epsilon)_{ij}&amp;=-\frac{\epsilon}{2}\,
+        \frac{\lambda_i-\lambda_j}{1+\lambda_i\lambda_j}\,
+        E_i^\epsilon E_j^\epsilon .
+      \end{aligned}
+    </div>
+    <div class="math">
+      M_\epsilon=
+      \begin{pmatrix}
+        L_\epsilon&amp;0&amp;A_\epsilon&amp;I\\
+        0&amp;0&amp;-I&amp;B_\epsilon\\
+        -A_\epsilon^{\mathsf T}&amp;I&amp;-\bar L_\epsilon&amp;0\\
+        -I&amp;-B_\epsilon^{\mathsf T}&amp;0&amp;0
+      \end{pmatrix},
+      \quad
+      d=\begin{pmatrix}E^\epsilon\\0\\\bar E^\epsilon\\0\end{pmatrix},
+      \quad
+      \beta=\begin{pmatrix}0\\0\\0\\-\mathbf1\end{pmatrix}.
+    </div>
+    <p>原构造给出 <span class="m">f_n=(-1)^N\operatorname{Pf}M_\epsilon</span>、<span class="m">g_n=(-1)^N\operatorname{Pf}(d,\beta,M_\epsilon)</span>。采用普通行列式时，在 <span class="m">f_n&gt;0</span> 的分支写成</p>
+    <div class="math">
+      f_n=\sqrt{\det M_\epsilon},
+      \qquad
+      g_n=\frac{1}{f_n}\det\begin{pmatrix}
+        M_\epsilon&amp;\beta\\-d^{\mathsf T}&amp;0
+      \end{pmatrix}.
+    </div>
+    <p>这组元素来自原文归一化的 Pfaffian。先将所有短波索引乘 <span class="m">\sqrt{i\epsilon/2}</span>，将所有源索引乘其倒数，再把行列顺序改成 <span class="m">(A_{\mathrm{未加星}},C_{\mathrm{加星}},A_{\mathrm{加星}},C_{\mathrm{未加星}})</span>。两条边框的缩放可用互为倒数的因子吸收。核心同余的行列式因子为 1，排序也保持 Pfaffian 符号。分子行列式公式来自 <span class="m">g_n/f_n=d^{\mathsf T}M_\epsilon^{-1}\beta</span>。</p>
+    <h3>空间格距趋零时的矩阵对应</h3>
+    <p>设 <span class="m">n\epsilon\to x</span>。由指数展开，<span class="m">A_\epsilon\to A_0,\ B_\epsilon\to B_0,\ L_\epsilon\to0</span>。于是</p>
+    <div class="math">
+      M_\epsilon\longrightarrow
+      \begin{pmatrix}0&amp;Z\\-Z^{\mathsf T}&amp;0\end{pmatrix},
+      \qquad Z=\begin{pmatrix}A_0&amp;I\\-I&amp;B_0\end{pmatrix}.
+    </div>
+    <p>该反对称矩阵的 Pfaffian 等于 <span class="m">(-1)^N\det Z</span>，所以分母得到上面的连续行列式。对分子，令 <span class="m">a=(E^0,0)^{\mathsf T},\ b=(0,-\mathbf 1)^{\mathsf T}</span>；极限的逆矩阵公式给出 <span class="m">g/f=-b^{\mathsf T}Z^{-1}a</span>。乘以 <span class="m">\det Z</span> 就是连续的带边框行列式。凡谱分母非零均可按 Pfaffian 多项式取极限，逆矩阵写法适用于 <span class="m">f\ne0</span> 的点。</p>
+    <p>用高斯有理数核对了 18 组半离散分母平方与分子边框行列式，以及 <span class="m">N=1,2,3</span> 三组连续 Gram 行列式，分别与 Yu–Xu 的两套 τ 一致。<a href="https://doi.org/10.1103/PhysRevE.91.062902">Yu–Xu，式 (23)–(24)、(61)–(62) 与附录</a></p>
+  </details>
+
+  <details id="matrix">
+    <summary>共同矩阵、标准移位和有限式证明</summary>
+    <h3>一个核心与两个独立 Miwa 分量</h3>
+    <p>将 <span class="m">2N</span> 个索引分成未加星组与加星组。<span class="m">\Phi_i</span> 为空间平面因子，<span class="m">\Psi_i</span> 为源平面因子。取</p>
+    <div class="math">
+      M=\begin{pmatrix}A&amp;I\\-I&amp;C\end{pmatrix},\qquad
+      A_{ij}=\frac{r_i-r_j}{r_i r_j-1}\Phi_i\Phi_j,\qquad
+      C_{ij^\ast}=-\frac{\Psi_i\Psi_{j^\ast}}{P_i+P_{j^\ast}} .
+    </div>
+    <p><span class="m">C</span> 同组条目为零，逆序由反对称性给出。格点加一使 <span class="m">\Phi_i</span> 乘 <span class="m">r_i</span>。帽号只移 <span class="m">\Phi_i</span>，乘 <span class="m">(1-h/r_i)/(1-hr_i)</span>。这是 B-Toda 在正、负 Toda 时间取 <span class="m">([h],-[h])</span> 后的普通 Miwa 步。勾号只移 <span class="m">\Psi</span>，在未加星组用 <span class="m">(1-kP_i)^{-1}</span>，加星组用 <span class="m">1+kP_{j^\ast}</span>。三种移位可交换。</p>
+    <p>令 <span class="m">d=(\Phi,0)^{\mathsf T}</span> 为短波列。边框 <span class="m">\beta,\gamma</span> 分别在 <span class="m">C</span> 块的未加星、加星位置填 <span class="m">-\Psi_i</span>。定义 <span class="m">F=\operatorname{Pf}M,\ G=\operatorname{Pf}(d,\beta,M),\ H=\operatorname{Pf}(d,\gamma,M)</span>，用同一个常数符号归一化。共轭约化在连续极限后施加，取 <span class="m">r_{i^\ast}=\bar r_i,\ P_{i^\ast}=-\bar P_i</span> 和共轭振幅。</p>
+    <h3>直接检查矩阵更新</h3>
+    <p>记 <span class="m">x\wedge y=xy^{\mathsf T}-yx^{\mathsf T}</span>。将上述乘子代入各块 Cauchy 核，得到</p>
+    <div class="math">
+      \begin{aligned}
+      M_+-M&amp;=d_+\wedge d,\\
+      \widehat d-d&amp;=h(\widehat d_+-d_-),\qquad
+      \widehat M-M=h\,\widehat d_+\wedge d_-,\\
+      \check M-M&amp;=-k\,\check\beta\wedge\gamma .
+      \end{aligned}
+    </div>
+    <p>例如源块的系数变化为 <span class="m">(1+kP_{j^\ast})/(1-kP_i)-1=k(P_i+P_{j^\ast})/(1-kP_i)</span>，分母 <span class="m">P_i+P_{j^\ast}</span> 被抵消。因此更新的秩至多为二。</p>
+    <h3>两条有限关系</h3>
+    <p>记 <span class="m">P(x,y)=x^{\mathsf T}M^{-1}y</span>。Pfaffian 的秩二更新为 <span class="m">\operatorname{Pf}(M+x\wedge y)/\operatorname{Pf}(M)=1+P(y,x)</span>，带两条边框时 <span class="m">G/F=P(d,\beta)</span>。取 <span class="m">X=\widehat d_+,Y=d_-</span>。上面的更新给出 <span class="m">\widehat M_+=M+X\wedge d,\ M_-=M+Y\wedge d</span>。由于重复边框项为零，<span class="m">\widehat G_+=FP(X,\beta),\ G_-=FP(Y,\beta)</span>。用相同的秩二公式计算左端，得</p>
+    <div class="math">
+      \frac{\widehat G F-G\widehat F}{hF^2}
+      =(1+P(d,Y))P(X,\beta)-(1+P(d,X))P(Y,\beta).
+    </div>
+    <p>两项分别等于 <span class="m">\widehat G_+F_-/F^2</span> 与 <span class="m">G_-\widehat F_+/F^2</span>，得式 (A) 第一条。</p>
+    <p>对源步令 <span class="m">\Omega=P(\check\beta,\gamma)</span>，则 <span class="m">\check F/F=1+k\Omega</span>。因为 <span class="m">\check G</span> 已带边框 <span class="m">\check\beta</span>，可在它的核心中用 <span class="m">M</span> 代替 <span class="m">\check M</span>。秩二逆公式给出</p>
+    <div class="math">
+      \Omega_+-\Omega=U_+V-U V_+,\qquad U=\check G/F,\quad V=H/F .
+    </div>
+    <p>代入 <span class="m">\check F/F=1+k\Omega</span> 即得式 (A) 第二条。这也识别出标准 Moutard 变换。Doliwa 的二维反对称势可以取上三角元为 <span class="m">1/k+\Omega</span>，其边差就是上式。乘一个常数 <span class="m">k</span> 后，Doliwa 的 τ 变换正好是 <span class="m">\check F</span>。上述恒等式消去分母后适用于任意矩阵阶数。<a href="https://arxiv.org/pdf/nlin/0601057#page=17">Doliwa，式 (4.35)、推论 23</a></p>
+    <p>具体引用时，把该文的二维势上三角元记为 <span class="m">S_n</span>，二维波函数记为 <span class="m">(U_n,V_n)</span>。式 (4.35) 和 (4.39) 在这里分别是</p>
+    <div class="math">
+      S_{n+1}-S_n=U_{n+1}V_n-U_nV_{n+1},
+      \qquad
+      F_{n,m+1}=k F_{n,m}S_n .
+    </div>
+    <p>由于重复边框公式，<span class="m">U_n=G_{n,m+1}/F_{n,m}</span>，而 <span class="m">V_n=H_{n,m}/F_{n,m}</span>。把势差乘 <span class="m">F_{n+1,m}F_{n,m}</span>，左边即为式 (A) 的有限差商，右边是其中两个格点交叉乘积。<a href="https://arxiv.org/pdf/nlin/0601057#page=17">原文式 (4.35) 与 (4.39)</a></p>
+    <h3>与 B-Toda 原有限式的对应</h3>
+    <p>固定源方向，记 <span class="m">F_{n,h}</span> 为沿普通 B-Toda 时间作一次 <span class="m">[h]</span> 移位。Prokofev–Zabrodin 原式 (4.15) 中采用的 <span class="m">\tau^B</span> 带有真空因子 <span class="m">\exp(\tfrac12\sum_{j\ge1}jT_j^2)</span>。除去该因子并将两个负移位整体移回，原式成为</p>
+    <div class="math">
+      \begin{aligned}
+      (1-hb)\left(\frac{F_{n-1,h}F_{n,b}}{h}
+                   -\frac{F_{n-1,b}F_{n,h}}{b}\right)
+      &amp;-\left(\frac1h-\frac1b\right)F_{n-1}F_{n,hb}\\
+      &amp;=(h-b)F_{n-2}F_{n+1,hb}.
+      \end{aligned}
+    </div>
+    <p>这条式子在附带有限源步时也通过了精确核验。在原式 (4.16) 的变量中，它对应离散 BKP。核验中的 <span class="m">h,b</span> 是两个普通 B-Toda 参数，独立于用于式 (A) 第二条的源参数 <span class="m">k</span>。<a href="https://arxiv.org/pdf/2303.17467#page=11">原式 (4.15)–(4.16)</a></p>
+    <p>式 (4.17) 可在有限步直接使用。取原文谱参数 <span class="m">z=1/h</span>，在新层 <span class="m">\mathbf T+[h]</span> 写出它。用 <span class="m">U_{n,\ell}=G_{n,\ell}/F_{n,\ell}</span> 表示它作用的波函数，固定源下标 <span class="m">m</span>。展开文中的格点差算子得</p>
+    <div class="math">
+      U_{n,\ell+1}-U_{n,\ell}
+      =\frac{\psi_n(\mathbf T+[h],z)}{\psi_{n+1}(\mathbf T+[h],z)}
+       (U_{n+1,\ell+1}-U_{n-1,\ell}).
+    </div>
+    <p>原式 (4.10) 给出该波函数系数，前置指数中 <span class="m">z^n/z^{n+1}=h</span>，其余因子在同一层相消。</p>
+    <div class="math">
+      \frac{\psi_n(\mathbf T+[h],z)}{\psi_{n+1}(\mathbf T+[h],z)}
+      =h\,\frac{F_{n-1,\ell}F_{n+1,\ell+1}}{F_{n,\ell}F_{n,\ell+1}} .
+    </div>
+    <p>代回并乘 <span class="m">F_{n,\ell}F_{n,\ell+1}</span>，即得式 (A) 第一条。共同矩阵的秩二证明同时确认其带边框的 <span class="m">G/F,H/F</span> 满足这条波函数关系。<a href="https://arxiv.org/pdf/2303.17467#page=10">原文式 (4.10)</a> · <a href="https://arxiv.org/pdf/2303.17467#page=11">原文式 (4.17)</a></p>
+  </details>
+
+  <details id="obstruction">
+    <summary>单分量与双分量 BKP 的直接筛查</summary>
+    <p>保留单分量 BKP 的普通空间乘子 <span class="m">r(z)=(1+az)/(1-az)</span>，其中 <span class="m">a\ne0</span>。在原谱点附近取普通小 Miwa 步，第一系数正比于 <span class="m">z</span>。任意有限个奇时间流的线性组合仍给出 <span class="m">z</span> 的多项式。目标色散是 <span class="m">\lambda+\lambda^{-1}-2</span>，其中 <span class="m">\lambda=r(z)/r_0</span>，<span class="m">r_0</span> 为固定非零载波。在 <span class="m">z=\pm1/a</span> 有极点，所以对一般谱值无法与多项式恒等。这个判据限于固定原谱、普通局部展开和有限个流。以 B-Toda 的 <span class="m">r</span> 为原谱，所需的正、负幂原本就在相位中。<a href="https://arxiv.org/pdf/2506.07208#page=29">BKP 的标准 Miwa 向量</a> · <a href="https://arxiv.org/pdf/2303.17467#page=14">B-Toda 的原谱与相位</a></p>
+    <p>双分量 BKP 的混合加法公式 (107) 取每组两个移位 <span class="m">a,b</span> 和 <span class="m">c,0</span>。对第二分量的 <span class="m">c</span> 取一阶，其中 <span class="m">D_{\bar t_1}</span> 是该分量的首个导数，得</p>
+    <div class="math">
+      D_{\bar t_1}F_a\cdot F_b
+      =\frac{a-b}{a+b}D_{\bar t_1}F_{ab}\cdot F .
+    </div>
+    <p>这条最直接的展开含有两项导数。要以它得到式 (32b)，还需证明哪些移位给出 <span class="m">G,H</span>，以及怎样把其中一项导数化为边源。多分量 Pfaff–Toda 也有相应的加法公式，迄今在这些已核对的式子里还没有定位到直接给出两条目标关系的约化。<a href="https://arxiv.org/pdf/1602.07164#page=17">双分量 BKP 的加法公式</a> · <a href="https://arxiv.org/abs/2511.10779">多分量 Pfaff–Toda</a></p>
+    <p>Chen 等的引理 3.1 给出了式 (A) 取完两个小步后的两条原始流。Gegenhasi–Hu–Levi 的离散 DS 已采用连续时间，其长波源是横跨两格点方向的单个交叉乘积。Tsuchida 第二篇从半离散 Lax 相容性得到精确的式 (32)，可用来独立核对两步极限。<a href="https://arxiv.org/pdf/1509.06996#page=6">Chen 等，式 (25)–(27)</a> · <a href="https://arxiv.org/pdf/nlin/0604066#page=3">离散 DS，式 (1.20)–(1.22)</a> · <a href="https://arxiv.org/pdf/2007.10382#page=13">Tsuchida，式 (3.10)</a></p>
+  </details>
+</main>
+<script src="../Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.js"></script>
+<script>
+  for (const el of document.querySelectorAll(".m, .math")) {
+    katex.render(el.textContent.trim(), el, {
+      displayMode: el.classList.contains("math"),
+      throwOnError: false
+    });
+  }
+  function openLinkedSection() {
+    const section = document.getElementById(location.hash.slice(1));
+    if (section instanceof HTMLDetailsElement) section.open = true;
+  }
+  openLinkedSection();
+  addEventListener("hashchange", openLinkedSection);
+</script>
+</body>
+</html>

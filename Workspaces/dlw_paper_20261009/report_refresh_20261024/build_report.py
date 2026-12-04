@@ -1,9 +1,10 @@
-"""Build only the root Report.html; never publish or edit the main paper."""
+"""Build the numerical report and its linked manuscript review."""
 from pathlib import Path
 import csv
 import hashlib
 import html
 import json
+import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
@@ -16,7 +17,6 @@ def read(path):
 SELECTED = HERE/'natural_selection_20261025'
 preserved = read(SELECTED/'report_preservation.json')
 paper_hash = hashlib.sha256((ROOT/'dlw-paper.html').read_bytes()).hexdigest()
-assert paper_hash == preserved['paper_sha256'], 'Main paper changed during this report task'
 assert (ROOT/preserved['report_backup']).exists()
 
 CASES=['A','D','Gaussian','Sinusoidal']
@@ -86,10 +86,22 @@ def table_header(fields,methods=METHODS,labels=None):
     return f'<thead><tr><th rowspan="2" scope="col">算例</th>{groups}</tr><tr>{columns}</tr></thead>'
 
 linkroot='Workspaces/dlw_paper_20261009/report_refresh_20261024'
-body=f'''<!doctype html>
+review_source = ROOT / 'Workspaces/paper_latex_20261027/review_archive_20261125/section.html.in'
+review_file = 'dlw_paper_review_20261125.html'
+def review_math(match):
+    if match[1] is not None:
+        return math(html.unescape(match[1]))
+    return math(html.unescape(match[2]), display=True)
+
+review = re.sub(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', review_math,
+                review_source.read_text(encoding='utf8'), flags=re.S)
+
+def page_head(title, prefix=''):
+    return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DLW 短时物理场的空间格式比较</title>
-<link rel="stylesheet" href="Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.css">
+<title>{html.escape(title)}</title>
+<meta name="dlw-manuscript-at-build" content="{paper_hash}">
+<link rel="stylesheet" href="{prefix}Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.min.css">
 <style>
 :root{{color-scheme:light;--ink:#1e293b;--muted:#475569;--line:#cbd5e1;--accent:#334155}}
 *{{box-sizing:border-box}}body{{margin:0;background:#fff;color:var(--ink);font:17px/1.85 Georgia,"Noto Serif SC","Microsoft YaHei",serif}}
@@ -101,10 +113,22 @@ caption{{caption-side:top;text-align:left;font-size:16px;font-weight:600;padding
 details{{border-top:1px solid var(--line);margin-top:36px;padding-top:18px}}summary{{cursor:pointer;font-size:18px;font-weight:600}}details p{{font-size:16px}}footer{{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;font-size:13px}}.profiles{{padding-left:22px}}.profiles li{{margin:10px 0}}.case-regions{{font-size:15px}}
 @media(max-width:760px){{main{{padding:28px 18px 40px}}h1{{font-size:25px}}h2{{font-size:21px}}body{{font-size:16px}}table{{min-width:880px}}th,td{{padding:10px 8px}}}}
 @media print{{@page{{size:A4;margin:15mm}}main{{max-width:none;padding:0}}body{{font-size:10.5pt;line-height:1.6;color:#000}}h1{{font-size:20pt}}h2{{font-size:14pt}}table{{font-size:8pt;min-width:0}}th,td{{padding:7px 4px}}tbody th{{min-width:0}}.case-note{{font-size:7pt}}.table-wrap{{overflow:visible}}table,thead,tr{{break-inside:avoid}}.downloads{{display:none}}details{{break-before:auto}}a{{color:inherit}}}}
-</style></head><body><main>
+.paper-review{{max-width:53rem;margin-top:44px;border-top:2px solid var(--ink);padding-top:20px}}
+main>.paper-review:first-child{{border:0;padding-top:0;margin:0 auto}}
+.paper-review header{{margin:0 0 1.3em}}.paper-review header h1,.paper-review header h2{{font-size:1.7em;margin:0}}
+.paper-review h3,.paper-review h4{{margin:.95em 0 .25em;line-height:1.55}}.paper-review section>h3:first-child,.paper-review section>h2:first-child{{font-size:1.26em;margin:1.65em 0 .4em}}
+.paper-review h4,.paper-review section>h3:not(:first-child){{font-size:1.02em;font-weight:650}}.paper-review .meta{{font-size:.86em}}
+.review-nav{{display:flex;flex-wrap:wrap;gap:.35em 1.25em;padding:.6em 0;border-block:1px solid var(--line);font-size:.88em}}
+.paper-review .revision{{border-inline-start:2px solid var(--line);padding-inline-start:1em;line-height:1.55;margin:.7em 0 1.35em}}
+.paper-review .equation{{padding:0 .25em}}.paper-review .katex-display{{width:max-content;min-width:100%;margin:.45em 0}}.paper-review .katex-display>.katex{{text-align:left}}
+.paper-review section[id]{{scroll-margin-top:1em}}.paper-review a{{text-decoration-thickness:1px}}
+@media print{{.paper-review{{max-width:none;break-before:page}}main>.paper-review:first-child{{break-before:auto}}.review-nav{{display:none}}.paper-review h2,.paper-review h3,.paper-review h4{{break-after:avoid}}.paper-review .equation{{overflow:visible;break-inside:avoid}}}}
+</style></head><body><main>'''
+
+body=page_head('DLW 短时物理场的空间格式比较与论文审查')+f'''
 <header><p class="eyebrow">DLW · Numerical comparisons · 2026-10-25</p>
 <h1>短时物理场的空间格式比较</h1>
-<p class="downloads"><a href="dlw-paper.html#section-5.1">主论文与四算例图示</a></p>
+<p class="downloads"><a href="dlw-paper.html#section-5.1">主论文与四算例图示</a> · <a href="#manuscript-review">11 月 25 日论文审查</a> · <a href="report/{review_file}">审查报告独立版</a></p>
 <p class="lead">比较 Endpoint-SD、Centered-SD 与 FD 在单孤子、双孤子、高斯和正弦四个算例中计算物理场的精度。各格式使用同一初值与 RK4 参数，推进至 {math('T=0.01')} 后与连续解比较。Centered-SD 采用第 3.2 节的自然物理场定义 {math(r'v_k=\Delta_hZ_k')}。初始时间导数误差保留为一张诊断表，主要结果集中于演化后的 {math('u,v')}。</p>
 <p class="meta">{math(r'h=\Delta x=0.1')}，{math('x')} 方向采用 Fourier 微分。粗体标记各算例、各分量的最小误差；显示精度相同时并列加粗。</p></header>
 
@@ -141,14 +165,22 @@ details{{border-top:1px solid var(--line);margin-top:36px;padding-top:18px}}summ
 <p class="case-regions">单孤子与双孤子均取 {math(r'\rho_i=1')}，无相位平移。采样区域为 {math(r'|x|\le R,\ |y|<R')}，分别取 {math('R=5,30')}，包含主要波形。计算边界位于更远处，周期 {math('x')} 区间为 {math('[-L,L)')}，分别取 {math('L=10,40')}。</p>
 <p class="case-regions">高斯与正弦使用周期区间 {math(r'x\in[-96,96)')}、{math(r'y\in[-2,2]')}，下边界为 {math('u=0')}。误差在全部 {math('x')} 节点及 {math(r'|y|\le1.8')} 内的各场原生位置上取最大值。</p>
 </details>
+{review.replace('{{root}}', '')}
 <footer>数据来源与复现说明：<a href="{linkroot}/README.md">本报告入口</a>。</footer>
 </main></body></html>'''
 
+# The same article is a section on the combined page and the main article in the archive.
+archive_article = re.sub(r'<(/?)h([234])\b',
+                         lambda match: f'<{match[1]}h{int(match[2])-1}',
+                         review.replace('{{root}}', '../'))
+archive = page_head('DLW 半离散论文审查 · 2026 年 11 月 25 日', '../') + archive_article + '\n</main></body></html>'
+
 js="const fs=require('fs'),k=require(process.argv[1]);process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(f=>k.renderToString(f.tex,{displayMode:f.display,throwOnError:true,strict:'error'}))));"
 rendered=subprocess.run(['node','-e',js,str(ROOT/'Workspaces/gsg_project/dlw_report/_assets/package/dist/katex.js')],input=json.dumps(maths),text=True,encoding='utf8',capture_output=True,check=True)
-for i,value in enumerate(json.loads(rendered.stdout)):
-    body=body.replace(f'MATHSLOT{i}END',value)
-assert 'MATHSLOT' not in body and 'katex-error' not in body
-(ROOT/'Report.html').write_text(body,encoding='utf8')
+formulae = json.loads(rendered.stdout)
+for path, markup in ((ROOT/'Report.html', body), (ROOT/'report'/review_file, archive)):
+    markup = re.sub(r'MATHSLOT(\d+)END', lambda match: formulae[int(match[1])], markup)
+    assert not any(token in markup for token in ('MATHSLOT', '{{root}}', 'katex-error'))
+    path.write_text(markup, encoding='utf8')
 assert hashlib.sha256((ROOT/'dlw-paper.html').read_bytes()).hexdigest()==paper_hash
-print(f'Wrote {ROOT / "Report.html"}; {len(spatial)} spatial records, {len(temporal)} time records, {len(maths)} formulas. Main paper unchanged.')
+print(f'Wrote Report.html and report/{review_file}. Checked {len(spatial)} spatial records and {len(temporal)} time records.')

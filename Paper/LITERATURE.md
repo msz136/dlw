@@ -1,6 +1,6 @@
 # 本地文献清单
 
-更新：2026-10-10。列出 `Paper/` 中的 PDF 和仅保存链接的文献。题名与来源取自已有下载记录；没有题名记录的条目按文件名列出。
+更新：2026-12-03。列出 `Paper/` 中已登记的 PDF、HTML 原文和仅保存链接的文献。题名与来源取自下载与核读记录；没有题名记录的条目按文件名列出。
 
 文献原件保存在本地。来源链接用于在线查阅；本地路径用于定位当前工作区文件。
 
@@ -47,5 +47,9 @@
 | 广田良吾：孤子理论中的直接方法 | 待补来源 | [sources/hirota-book-new.pdf](sources/hirota-book-new.pdf) | PDF |
 | Integrable semi-discretizations and self-adaptive moving mesh method for a generalized sine-Gordon equation | [来源](https://doi.org/10.1007/s11075-023-01504-1) | [sources/Numerical_Algorithms_gsg (1).pdf](sources/Numerical_Algorithms_gsg%20%281%29.pdf) | PDF |
 | Solitons, breathers and rational solutions for a (2+1)-dimensional dispersive long wave system | [来源](https://doi.org/10.1016/j.physd.2021.133140) | [sources/PhysD-published.pdf](sources/PhysD-published.pdf) | PDF |
+| Dynamics of a differential-difference integrable (2+1)-dimensional system | [来源](https://doi.org/10.1103/PhysRevE.91.062902) | [refs/dlw_review_20261117/Yu_Xu_2015_PRE.pdf](refs/dlw_review_20261117/Yu_Xu_2015_PRE.pdf) | PDF，APS 正式出版版（Phys. Rev. E 91, 062902, 2015, 10 pp.）；2026-12-03 归档并替换原 accepted manuscript（旧稿移入 `Trash/yu_xu_2015_archive_20261203/`） |
+| Lie symmetries and nonlocally related systems of the continuous and discrete dispersive long waves system by geometric approach | [来源](https://doi.org/10.1080/14029251.2015.1023562) | [refs/dlw_review_20261117/Tian_etal_2015_JNMP.pdf](refs/dlw_review_20261117/Tian_etal_2015_JNMP.pdf) | PDF；2026-11-17核读§3–4 |
+| Point-symmetry pseudogroup, Lie reductions and exact solutions of Boiti–Leon–Pempinelli system | [来源](https://doi.org/10.1016/j.physd.2024.134081) · [全文](https://arxiv.org/html/2103.08734v4) | [refs/dlw_reference_review_20261117/maltseva_popovych_2024.html](refs/dlw_reference_review_20261117/maltseva_popovych_2024.html) | HTML原文；2026-11-17核读§8.1 |
+| Self-adaptive moving mesh schemes for short pulse type equations and their Lax pairs | [来源](https://doi.org/10.1186/s40736-014-0008-7) | [refs/dlw_review_20261117/Feng_Maruno_Ohta_2014_SP_Lax.pdf](refs/dlw_review_20261117/Feng_Maruno_Ohta_2014_SP_Lax.pdf) | PDF正式开放原文；2026-11-17核读§2与数值段 |
 
-共 41 条；其中 39 份 PDF。
+共 45 条；其中 42 份 PDF、1 份 HTML 原文，其余为仅链接条目。本清单按已登记条目计数，不代表已枚举Paper全部文件。

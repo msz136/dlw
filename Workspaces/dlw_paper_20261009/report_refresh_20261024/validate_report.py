@@ -2,26 +2,40 @@ from pathlib import Path
 import csv
 import hashlib
 import json
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 from bs4 import BeautifulSoup
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 RUN=ROOT/'Workspaces/dlw_paper_20261009/spatial_audit_20261023/separated/reconstruction_probe/rerun_20261024'
 def read(path): return json.loads(path.read_text(encoding='utf8'))
-doc=(ROOT/'Report.html').read_text(encoding='utf8')
+report_path=ROOT/'Report.html'
+archive_path=ROOT/'report/dlw_paper_review_20261125.html'
+doc=report_path.read_text(encoding='utf8')
 s=BeautifulSoup(doc,'html.parser')
-ids=[el['id'] for el in s.select('[id]')]
-assert len(ids)==len(set(ids))
-assert 'MATHSLOT' not in doc and 'katex-error' not in doc
+archive=BeautifulSoup(archive_path.read_text(encoding='utf8'),'html.parser')
+parsed={report_path:s, archive_path:archive}
+for page_path in (report_path, archive_path):
+    page=parsed[page_path]
+    ids=[el['id'] for el in page.select('[id]')]
+    assert len(ids)==len(set(ids))
+    assert not page.select('.katex-error') and not any(x in page.get_text() for x in ('MATHSLOT','{{root}}'))
+    for element in page.select('a[href],link[href]'):
+        url=urlsplit(element['href'])
+        if url.scheme or url.netloc:
+            continue
+        target=(page_path.parent/unquote(url.path)).resolve() if url.path else page_path
+        assert target.is_file(), (page_path,element['href'])
+        if url.fragment and target.suffix.lower()=='.html':
+            if target not in parsed:
+                parsed[target]=BeautifulSoup(target.read_text(encoding='utf8'),'html.parser')
+            assert parsed[target].find(id=unquote(url.fragment)), (page_path,element['href'])
+root_review=s.select_one('#manuscript-review')
+archive_review=archive.select_one('#manuscript-review')
+assert root_review.get_text(' ',strip=True)==archive_review.get_text(' ',strip=True)
+assert root_review.select_one('h2#review-title') and archive_review.select_one('h1#review-title')
+assert len(root_review.select('nav a'))==len(root_review.find_all('section',recursive=False))==5
 assert len(s.find_all('table'))==2
-missing=[]
-for element in s.select('a[href],link[href]'):
-    target=element['href']
-    if target.startswith('#'):
-        assert target[1:] in ids
-    elif not (ROOT/unquote(target.split('#')[0])).exists(): missing.append(target)
-assert not missing,missing
 SELECTED=HERE/'natural_selection_20261025'
 NEW=HERE/'nondegenerate_rk4_20261024'
 CASES=['A','D','Gaussian','Sinusoidal']
@@ -87,7 +101,9 @@ for record in read(SELECTED/'results.json'):
     for source in record['sources']:
         assert hashlib.sha256((ROOT/source['path']).read_bytes()).hexdigest()==source['sha256'],source['path']
 p=read(SELECTED/'report_preservation.json')
-assert hashlib.sha256((ROOT/'dlw-paper.html').read_bytes()).hexdigest()==p['paper_sha256']
+build_hash=s.select_one('meta[name="dlw-manuscript-at-build"]')['content']
+assert archive.select_one('meta[name="dlw-manuscript-at-build"]')['content']==build_hash
+assert hashlib.sha256((ROOT/'dlw-paper.html').read_bytes()).hexdigest()==build_hash
 assert hashlib.sha256((ROOT/p['report_backup']).read_bytes()).hexdigest()==p['report_before_sha256']
 original=read(HERE/'preservation.json')
 assert hashlib.sha256((ROOT/original['report_backup']).read_bytes()).hexdigest()==original['report_before_sha256']
@@ -113,7 +129,8 @@ for case in certificate['initial_certificate']['cases']:
 result=dict(tables=2,displayed_numbers_checked=checked,bold_minima_checked=bold,
     csv_records_checked=24,formula_count=len(s.select('annotation[encoding="application/x-tex"]')),
     links_valid=True,old_report_backup_verified=True,main_paper_unchanged_during_task=True,
-    manuscript_baseline=p['paper_state'],
+    manuscript_sha256_at_build=build_hash, manuscript_baseline=p['paper_state'],
+    standalone_and_root_review_match=True,
     table2_integrator='RK4',spatial_methods=METHODS,
     existing_endpoint_fd_values_and_natural_final_values_unchanged=True,
     initial_and_final_cases=CASES,

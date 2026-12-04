@@ -1,6 +1,6 @@
 # DLW initial-rate and final-field comparison
 
-**Current edition (2026-10-25):** Current selection: A/D/Gaussian/Sinusoidal, displayed as One-soliton/Two-soliton/Gaussian/Sinusoidal. Current two CSVs each have 12 records; the report checks 48 error values and 16 minima. The preceding six-case artifacts are preserved under ../spatial_figures_four_cases_20261025/before_report/.
+The 2026-10-25 numerical comparison covers the one-soliton, two-soliton, Gaussian and sinusoidal cases. Each CSV contains 12 records. The checks cover 48 errors and 16 minima. The 2026-11-25 [manuscript review](../../../Report.html#manuscript-review) follows the numerical tables and is also available as a [standalone report](../../../report/dlw_paper_review_20261125.html). Both views use the same [article source](../../paper_latex_20261027/review_archive_20261125/section.html.in). The preceding six-case artifacts are preserved under ../spatial_figures_four_cases_20261025/before_report/.
 
 Updated 2026-10-25. Reader: `../../../Report.html`.
 
@@ -29,7 +29,7 @@ python Workspaces/dlw_paper_20261009/report_refresh_20261024/build_report.py
 python Workspaces/dlw_paper_20261009/report_refresh_20261024/validate_report.py
 ```
 
-Report-only runs preserve the currently authorized manuscript hash recorded in `natural_selection_20261025/report_preservation.json`; the 2026-10-25 integration advanced that hash and preserved the prior manifest. It leaves the earlier `preservation.json` intact. The report uses local static KaTeX; layout validation is structural rather than browser-based.
+The builder records the manuscript hash at the start of each run and verifies it again after writing the reports. The October preservation manifests identify the earlier manuscript and report snapshots. Both report views use local static KaTeX.
 
 ## Preserved earlier comparisons
 
